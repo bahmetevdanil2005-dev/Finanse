@@ -166,9 +166,9 @@ select.in option{background:#111;color:#fff}
 .mk span{display:block;width:17px;height:17px;font-size:10px;line-height:17px;text-align:center}
 .cd.sel .mk{background:#000;color:#fff;box-shadow:none}
 .zm{display:none}
-@media(min-width:760px){.mk{width:30px;height:30px}.cd .ic3 .mk .i{width:19px;height:19px;stroke-width:2}.mk span{width:30px;height:30px;font-size:18px;line-height:30px}.zm{display:grid}
-.cal.big .cd{height:160px}.cal.big .cd .ic3{height:48px}.cal.big .mk{width:46px;height:46px}.cal.big .cd .ic3 .mk .i{width:29px;height:29px;stroke-width:1.9}.cal.big .mk span{width:46px;height:46px;font-size:27px;line-height:46px}.cal.big .cd .n1{font-size:15px}.cal.big .cd{font-size:12.5px}}
-@media(min-width:1100px){.mk{width:36px;height:36px}.cd .ic3 .mk .i{width:23px;height:23px}.mk span{width:36px;height:36px;font-size:22px;line-height:36px}.cd .ic3{height:38px}.cd{height:136px}}
+@media(min-width:760px){.mk{width:30px;height:30px}.cd .ic3 .mk .i{width:19px;height:19px;stroke-width:2}.mk span{width:30px;height:30px;font-size:18px;line-height:30px}}
+@media(min-width:1100px){.mk{width:36px;height:36px}.cd .ic3 .mk .i{width:23px;height:23px}.mk span{width:36px;height:36px;font-size:22px;line-height:36px}.cd .ic3{height:38px}.cd{height:136px}.zm{display:grid}
+.cal.big .cd{height:170px}.cal.big .cd .ic3{height:50px}.cal.big .mk{width:46px;height:46px}.cal.big .cd .ic3 .mk .i{width:29px;height:29px;stroke-width:1.9}.cal.big .mk span{width:46px;height:46px;font-size:27px;line-height:46px}.cal.big .cd .n1{font-size:15px}.cal.big .cd{font-size:12.5px}}
 .ip{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:160px;overflow:auto;padding:2px}
 .ip input{display:none}.ip label{cursor:pointer}
 .ip span{display:grid;place-items:center;height:42px;border-radius:14px;background:rgba(255,255,255,.06);color:var(--m);transition:.3s var(--e)}
@@ -198,6 +198,37 @@ select.in option{background:#111;color:#fff}
 .db small{display:block;margin-top:10px}.db .btn{width:100%;margin-top:14px}
 .upl{display:grid;place-items:center;align-content:center;gap:6px;height:120px;border-radius:18px;border:1.5px dashed rgba(255,255,255,.3);color:var(--m);cursor:pointer;background-size:cover;background-position:center;transition:.3s}
 .upl:hover{border-color:#fff;color:#fff}.upl.has{border-style:solid;color:transparent;text-shadow:none}.upl.has .i{opacity:0}
+
+/* ===== адаптация под все экраны ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100dvh;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.in,select.in{font-size:16px}
+.cgrid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.md{max-height:92dvh}.island{max-width:calc(100vw - 12px)}
+.cd .am2{display:none}
+@media(min-width:600px){.g>.c6{grid-column:span 6}}
+@media(min-width:600px) and (max-width:1099px){.cd{height:auto;aspect-ratio:1/1.05}}
+@media(min-width:1500px){.wrap{max-width:1360px}}
+@media(max-width:599px){
+.cgd,.cwk{gap:4px}
+.cd{height:auto;aspect-ratio:1/1.12;padding:4px 2px;border-radius:12px;font-size:9px}
+.cd .n1{font-size:11px;padding-left:2px}.cd .ic3{height:17px}
+.cd .am1,.cd .mb{display:none}
+.cd .am2{display:block;font-size:9px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums;min-height:9px;white-space:nowrap}
+.cal{padding:14px 8px}.ch .chip{padding:5px 9px;font-size:12px}
+.mo{align-items:end;padding:0}
+.md{max-width:none;max-height:94dvh;border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%)}
+.mo.on .md{transform:none}
+.hero{padding:22px 18px}.p{padding:16px}.st{font-size:24px}
+.tx{gap:10px}.bub{width:38px;height:38px;border-radius:13px}
+.tool{padding:12px}.tool .srch{min-width:100%}.seg{width:100%}.seg button{flex:1;padding:9px 6px}
+.cc small{font-size:10px}.dn{justify-content:center}.cardv{max-width:none}.ds .btn{flex:1 1 auto}
+.dt b{font-size:18px}.dn2 b{font-size:17px}
+}
+@media(max-width:380px){.island button.on span{display:none}.island button{min-width:38px;padding:0 9px}.island .plus{min-width:44px;height:44px;margin:0 2px}.huge{font-size:34px}}
+@media(max-height:480px) and (orientation:landscape){body{padding-bottom:96px}.md{max-height:96dvh}}
+@media(hover:none){.cd:hover,.ib:hover,.btn:hover,.add:hover,.heat i:hover{transform:none}.cd.sel:hover{transform:scale(1.07)}.glass:hover::after{opacity:0}.dm:hover .ph img{transform:none}.tx .del{opacity:.7}}
+@media(pointer:coarse){.ib{min-width:40px;min-height:40px}.tx .del{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -310,7 +341,7 @@ ${dayMarks()}<div class="acts"><button class="btn w" data-a="atx" data-date="${F
 function calHTML(){const[y,mo]=S.m.split('-'),dim=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+6)%7,bd=byDay(),vals=Object.values(bd),mx=Math.max(1,...vals.flatMap(x=>[x.i,x.o])),mt=Math.max(1,...vals.map(x=>x.i+x.o)),op=S.calOpen!==false,td=today(),t=txm(S.m).filter(fl);
 let cells='<i></i>'.repeat(off);
 for(let d=1;d<=dim;d++){const ds=`${S.m}-${String(d).padStart(2,'0')}`,x=bd[ds],mp=S.marks.filter(m=>fm(m)&&occ(m,ds)).map(m=>`<b class="mk" title="${esc(m.title)}">${mi(m)}</b>`),cp=x?Object.entries(x.c).sort((a,b)=>b[1]-a[1]).map(([k])=>ic(k)):[],ics=(mp.length?mp.slice(0,2).concat(cp).slice(0,2):cp.slice(0,3)).join('');
-cells+=`<button class="cd${ds==td?' td':''}${ds==F.d?' sel':''}" data-a="day" data-date="${ds}" style="--k:${d};--a:${x?.05+(x.i+x.o)/mt*.2:.03}"><span class="n1">${d}</span><span class="ic3">${ics}</span><span class="am1">${x&&x.i?`<span>+${sh(x.i)}</span>`:''}${x&&x.o?`<em>−${sh(x.o)}</em>`:''}</span><span class="mb">${x?`<i style="width:${x.i?Math.max(8,x.i/mx*100):0}%"></i><i class="o" style="width:${x.o?Math.max(8,x.o/mx*100):0}%"></i>`:''}</span></button>`}
+cells+=`<button class="cd${ds==td?' td':''}${ds==F.d?' sel':''}" data-a="day" data-date="${ds}" style="--k:${d};--a:${x?.05+(x.i+x.o)/mt*.2:.03}"><span class="n1">${d}</span><span class="ic3">${ics}</span><span class="am1">${x&&x.i?`<span>+${sh(x.i)}</span>`:''}${x&&x.o?`<em>−${sh(x.o)}</em>`:''}</span><span class="am2">${x?(x.o?'−'+sh(x.o):x.i?'+'+sh(x.i):''):''}</span><span class="mb">${x?`<i style="width:${x.i?Math.max(8,x.i/mx*100):0}%"></i><i class="o" style="width:${x.o?Math.max(8,x.o/mx*100):0}%"></i>`:''}</span></button>`}
 const fcs=[['','Все типы','cal']].concat(Object.entries(CAT.out).map(([k,[l,i]])=>['out.'+k,l,i]),Object.entries(CAT.in).map(([k,[l,i]])=>['in.'+k,'+ '+l,i]));
 return `<div class="glass cal${op?'':' shut'}${S.calBig?' big':''}" id="cal"><div class="ch" data-a="cal"><h3>${ic('cal')}Календарь денег</h3><div class="chips"><span class="chip">${ic('up')}+${sh(sum(t,'in'))}</span><span class="chip">${ic('down')}−${sh(sum(t,'out'))}</span></div><button type="button" class="ib zm" data-a="zoom" aria-label="Крупнее" title="Крупный режим">${ic('zoom')}</button><span class="ib chv">${ic('cd')}</span></div>
 <div class="cw${op?'':' closed'}" id="calw"><div class="ci"><div class="fc">${fcs.map(([k,l,i])=>`<button data-a="fcat" data-v="${k}" class="${F.c==k?'on':''}">${ic(i)}${l}</button>`).join('')}</div>
