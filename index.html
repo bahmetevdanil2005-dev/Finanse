@@ -17,7 +17,7 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;c
 .bg i:nth-child(2){width:50vmax;height:50vmax;right:-25vmax;top:35vh;animation-delay:-7s}
 .bg i:nth-child(3){width:45vmax;height:45vmax;left:15vw;bottom:-32vmax;animation-delay:-13s}
 @keyframes fl{to{transform:translate(9vmax,7vmax) scale(1.25)}}
-.wrap{max-width:1000px;margin:0 auto}
+.wrap{max-width:1180px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 18px) 0 14px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:650;font-size:19px;letter-spacing:-.03em}
 .logo .i{width:34px;height:34px;padding:8px;border-radius:12px;background:#fff;color:#000;stroke-width:2}
@@ -160,12 +160,15 @@ select.in option{background:#111;color:#fff}
 .leg{margin-top:12px;font-size:12px;color:var(--m);padding:0 2px}
 .ds{margin-top:14px;padding:14px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--ln);display:grid;gap:12px;animation:up .6s var(--e) both}
 .ds .acts{display:flex;gap:8px;flex-wrap:wrap}.ds .btn{padding:9px 15px;font-size:13px}
-@media(min-width:760px){.cal{padding:20px 18px}.cwk,.cgd{gap:6px}.cd{height:108px;font-size:11px;padding:7px 4px}.cd .n1{font-size:13px}.cd .ic3{height:22px}.cd .ic3 .i{width:13px;height:13px}.cd .am1{min-height:26px}}
+@media(min-width:760px){.cal{padding:20px 18px}.cwk,.cgd{gap:6px}.cd{height:126px;font-size:11px;padding:7px 4px}.cd .n1{font-size:13px}.cd .ic3{height:32px}.cd .ic3 .i{width:13px;height:13px}.cd .am1{min-height:26px}}
 .mk{display:flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#fff;color:#000;flex:none;padding:0;box-shadow:0 0 10px rgba(255,255,255,.35)}
 .cd .ic3 .mk .i{width:11px;height:11px;stroke-width:2.3;margin:0}
 .mk span{display:block;width:17px;height:17px;font-size:10px;line-height:17px;text-align:center}
 .cd.sel .mk{background:#000;color:#fff;box-shadow:none}
-@media(min-width:760px){.mk{width:22px;height:22px}.cd .ic3 .mk .i{width:14px;height:14px}.mk span{width:22px;height:22px;font-size:13px;line-height:22px}}
+.zm{display:none}
+@media(min-width:760px){.mk{width:30px;height:30px}.cd .ic3 .mk .i{width:19px;height:19px;stroke-width:2}.mk span{width:30px;height:30px;font-size:18px;line-height:30px}.zm{display:grid}
+.cal.big .cd{height:160px}.cal.big .cd .ic3{height:48px}.cal.big .mk{width:46px;height:46px}.cal.big .cd .ic3 .mk .i{width:29px;height:29px;stroke-width:1.9}.cal.big .mk span{width:46px;height:46px;font-size:27px;line-height:46px}.cal.big .cd .n1{font-size:15px}.cal.big .cd{font-size:12.5px}}
+@media(min-width:1100px){.mk{width:36px;height:36px}.cd .ic3 .mk .i{width:23px;height:23px}.mk span{width:36px;height:36px;font-size:22px;line-height:36px}.cd .ic3{height:38px}.cd{height:136px}}
 .ip{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:160px;overflow:auto;padding:2px}
 .ip input{display:none}.ip label{cursor:pointer}
 .ip span{display:grid;place-items:center;height:42px;border-radius:14px;background:rgba(255,255,255,.06);color:var(--m);transition:.3s var(--e)}
@@ -223,7 +226,7 @@ film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M1
 bag:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>',dots:'<path d="M5 12h.01M12 12h.01M19 12h.01"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
 trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',gift:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v8h14v-8M8 8a2.5 2.5 0 110-5c2 0 4 5 4 5s2-5 4-5a2.5 2.5 0 110 5"/>',
 plane:'<path d="M21 3L3 10l7 3 3 7z"/>',laptop:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 00-5 2c0 3 5 1.5 5 4a3 3 0 01-5 2M12 6v2M12 16v2"/>',
-check:'<path d="M5 12l5 5 9-10"/>',image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/>',
+check:'<path d="M5 12l5 5 9-10"/>',zoom:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/>',image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/>',
 bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 004 0"/>',tv:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
 music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',cloud:'<path d="M7 18a4 4 0 01-.5-8 5.5 5.5 0 0110.7 1A3.5 3.5 0 0117 18z"/>',
 phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',wifi:'<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 20h.01"/>',
@@ -306,10 +309,10 @@ ${a.length?`<div class="chips">${Object.entries(cs).map(([k,v])=>{const[ty,c]=k.
 ${dayMarks()}<div class="acts"><button class="btn w" data-a="atx" data-date="${F.d}">${ic('plus')}Операцию на этот день</button><button class="btn" data-a="amark" data-date="${F.d}">${ic('bell')}Метка</button><button class="btn" data-a="day" data-date="${F.d}">Сбросить день</button></div></div>`}
 function calHTML(){const[y,mo]=S.m.split('-'),dim=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+6)%7,bd=byDay(),vals=Object.values(bd),mx=Math.max(1,...vals.flatMap(x=>[x.i,x.o])),mt=Math.max(1,...vals.map(x=>x.i+x.o)),op=S.calOpen!==false,td=today(),t=txm(S.m).filter(fl);
 let cells='<i></i>'.repeat(off);
-for(let d=1;d<=dim;d++){const ds=`${S.m}-${String(d).padStart(2,'0')}`,x=bd[ds],mp=S.marks.filter(m=>fm(m)&&occ(m,ds)).map(m=>`<b class="mk">${mi(m)}</b>`),cp=x?Object.entries(x.c).sort((a,b)=>b[1]-a[1]).map(([k])=>ic(k)):[],ics=(mp.length?mp.slice(0,2).concat(cp).slice(0,2):cp.slice(0,3)).join('');
+for(let d=1;d<=dim;d++){const ds=`${S.m}-${String(d).padStart(2,'0')}`,x=bd[ds],mp=S.marks.filter(m=>fm(m)&&occ(m,ds)).map(m=>`<b class="mk" title="${esc(m.title)}">${mi(m)}</b>`),cp=x?Object.entries(x.c).sort((a,b)=>b[1]-a[1]).map(([k])=>ic(k)):[],ics=(mp.length?mp.slice(0,2).concat(cp).slice(0,2):cp.slice(0,3)).join('');
 cells+=`<button class="cd${ds==td?' td':''}${ds==F.d?' sel':''}" data-a="day" data-date="${ds}" style="--k:${d};--a:${x?.05+(x.i+x.o)/mt*.2:.03}"><span class="n1">${d}</span><span class="ic3">${ics}</span><span class="am1">${x&&x.i?`<span>+${sh(x.i)}</span>`:''}${x&&x.o?`<em>−${sh(x.o)}</em>`:''}</span><span class="mb">${x?`<i style="width:${x.i?Math.max(8,x.i/mx*100):0}%"></i><i class="o" style="width:${x.o?Math.max(8,x.o/mx*100):0}%"></i>`:''}</span></button>`}
 const fcs=[['','Все типы','cal']].concat(Object.entries(CAT.out).map(([k,[l,i]])=>['out.'+k,l,i]),Object.entries(CAT.in).map(([k,[l,i]])=>['in.'+k,'+ '+l,i]));
-return `<div class="glass cal${op?'':' shut'}" id="cal"><div class="ch" data-a="cal"><h3>${ic('cal')}Календарь денег</h3><div class="chips"><span class="chip">${ic('up')}+${sh(sum(t,'in'))}</span><span class="chip">${ic('down')}−${sh(sum(t,'out'))}</span></div><span class="ib chv">${ic('cd')}</span></div>
+return `<div class="glass cal${op?'':' shut'}${S.calBig?' big':''}" id="cal"><div class="ch" data-a="cal"><h3>${ic('cal')}Календарь денег</h3><div class="chips"><span class="chip">${ic('up')}+${sh(sum(t,'in'))}</span><span class="chip">${ic('down')}−${sh(sum(t,'out'))}</span></div><button type="button" class="ib zm" data-a="zoom" aria-label="Крупнее" title="Крупный режим">${ic('zoom')}</button><span class="ib chv">${ic('cd')}</span></div>
 <div class="cw${op?'':' closed'}" id="calw"><div class="ci"><div class="fc">${fcs.map(([k,l,i])=>`<button data-a="fcat" data-v="${k}" class="${F.c==k?'on':''}">${ic(i)}${l}</button>`).join('')}</div>
 <div class="cwk">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<span>${d}</span>`).join('')}</div><div class="cgd">${cells}</div>
 <div class="leg">Значки — типы операций дня. Цифры: + доход, − расход. Полоски — доля от самого крупного дня.</div><div id="dsum">${daySum()}</div>${markList()}</div></div></div>`}
@@ -367,6 +370,7 @@ tab(d){tab=d.v;window.scrollTo({top:0,behavior:'smooth'});render()},
 mp(){S.m=shift(S.m,-1);F.d='';render(tab=='ops')},mn(){S.m=shift(S.m,1);F.d='';render(tab=='ops')},
 ft(d){F.t=d.v;render(false)},
 cal(){S.calOpen=S.calOpen===false;save();$('#calw').classList.toggle('closed',!S.calOpen);$('#cal').classList.toggle('shut',!S.calOpen)},
+zoom(){S.calBig=!S.calBig;save();$('#cal').classList.toggle('big',!!S.calBig)},
 day(d){F.d=F.d==d.date?'':d.date;$$('.cd').forEach(e=>e.classList.toggle('sel',e.dataset.date==F.d));$('#dsum').innerHTML=daySum();$('#lst').innerHTML=list()},
 fcat(d){F.c=d.v;render(false)},
 amark(d){const dt=(d&&d.date)||F.d||today();const m=modal('Новая метка',`<div class="sg"><label><input type="radio" name="kind" value="out" checked><span>Расход</span></label><label><input type="radio" name="kind" value="in"><span>Доход</span></label></div>
