@@ -21,7 +21,7 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;c
 .top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 18px) 0 14px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:650;font-size:19px;letter-spacing:-.03em}
 .logo .i{width:34px;height:34px;padding:8px;border-radius:12px;background:#fff;color:#000;stroke-width:2}
-.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .glass{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.55)}
 .glass::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.12),transparent 55%);pointer-events:none}
 .glass::after{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.13),transparent 60%);opacity:0;transition:opacity .45s;pointer-events:none}
@@ -77,7 +77,7 @@ select.in option{background:#111;color:#fff}
 @media(hover:none){.tx .del{opacity:.6}}
 .dh{font-size:12px;color:var(--m);padding:12px 0 2px}
 .tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;padding:14px}
-.tool .srch{flex:1;min-width:180px;position:relative}.tool .srch .i{position:absolute;left:14px;top:12px;color:var(--m)}.tool .srch input{padding-left:42px}
+.tool .srch{flex:1;min-width:180px;position:relative}.tool .srch .i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--m)}.tool .srch input{padding-left:42px}
 .seg{display:flex;gap:6px}.seg button{padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--m);transition:.3s var(--e)}
 .seg button.on{background:#fff;color:#000;font-weight:600}
 .hs{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}.hs>*{scroll-snap-align:start}
@@ -91,7 +91,7 @@ select.in option{background:#111;color:#fff}
 .cardv .bl{font-size:25px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .cardv small{color:var(--m)}
 .cardv .chipg{width:36px;height:27px;border-radius:7px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.4));opacity:.85}
-.cardv .del{width:30px;height:30px}
+.cardv .del{width:34px;height:34px;flex:none}.cardv .r{min-height:34px;gap:10px}.cardv .r b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .add{display:grid;place-items:center;text-align:center;gap:8px;min-height:150px;border-style:dashed;cursor:pointer;color:var(--m);transition:.35s var(--e)}
 .add:hover{color:#fff;transform:translateY(-3px)}
 .add .i{width:30px;height:30px}
@@ -130,6 +130,37 @@ select.in option{background:#111;color:#fff}
 .island button:active{transform:scale(.9)}
 .island .plus{background:#fff;color:#000;margin:0 4px;min-width:46px;height:46px;border-radius:50%;padding:0}
 .island .plus:hover{transform:rotate(90deg) scale(1.08)}
+
+.cal{padding:16px 10px;margin-bottom:14px}
+.ch{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:0 6px;flex-wrap:wrap}
+.ch h3{margin:0;flex:1;min-width:150px}
+.ch .chips{gap:6px}.ch .chip{padding:6px 10px;font-size:12.5px}
+.chv{transition:transform .6s var(--e)}.cal.shut .chv{transform:rotate(-180deg)}
+.cw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .65s var(--e),opacity .5s;margin-top:12px}
+.cw.closed{grid-template-rows:0fr;opacity:0;margin-top:0}
+.ci{overflow:hidden;min-height:0;padding:0 4px}
+.fc{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.fc::-webkit-scrollbar{display:none}
+.fc button{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--m);font-size:13px;transition:.35s var(--e)}
+.fc button .i{width:15px;height:15px}.fc button.on{background:#fff;color:#000;font-weight:600}
+.cwk,.cgd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cwk{margin:8px 0 6px;color:var(--m);font-size:11px;text-align:center}
+.cd{height:78px;min-width:0;overflow:hidden;border-radius:13px;padding:5px 2px 5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:rgba(255,255,255,var(--a,.03));border:1px solid var(--ln);color:#fff;font-size:9.5px;line-height:1.15;animation:pop .7s var(--e) both;animation-delay:calc(var(--k)*14ms);transition:transform .35s var(--e),background .35s,border-color .35s,box-shadow .35s}
+.cd:hover{transform:translateY(-3px) scale(1.06);border-color:rgba(255,255,255,.5)}
+.cd.sel{background:#fff;color:#000;transform:scale(1.07);box-shadow:0 8px 28px rgba(255,255,255,.28)}
+.cd.td{outline:1.5px solid rgba(255,255,255,.75);outline-offset:1px}
+.cd .n1{font-size:12px;font-weight:650;align-self:flex-start;padding-left:3px;line-height:1}
+.cd .ic3{display:flex;gap:1px;justify-content:center;height:11px}.cd .ic3 .i{width:10px;height:10px;stroke-width:2.2}
+.cd .am1{display:flex;flex-direction:column;align-items:center;font-weight:650;font-variant-numeric:tabular-nums;min-height:21px;justify-content:center}
+.cd .am1 em{font-style:normal;opacity:.65;font-weight:550}
+.mb{width:calc(100% - 6px);display:flex;flex-direction:column;gap:2px;height:8px}
+.mb i{display:block;height:3px;border-radius:3px;background:currentColor;transform-origin:left;animation:sx 1s .3s var(--e) both}.mb i.o{opacity:.4}
+.cgd>i{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(10px)}}
+#app.still .cd{animation:none}
+.leg{margin-top:12px;font-size:12px;color:var(--m);padding:0 2px}
+.ds{margin-top:14px;padding:14px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--ln);display:grid;gap:12px;animation:up .6s var(--e) both}
+.ds .acts{display:flex;gap:8px;flex-wrap:wrap}.ds .btn{padding:9px 15px;font-size:13px}
+@media(min-width:760px){.cal{padding:20px 18px}.cwk,.cgd{gap:6px}.cd{height:94px;font-size:11px;padding:7px 4px}.cd .n1{font-size:13px}.cd .ic3{height:14px}.cd .ic3 .i{width:13px;height:13px}.cd .am1{min-height:26px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -150,7 +181,7 @@ const P={
 home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
 card:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
 chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',gear:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
-plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M10 11v6M14 11v6"/>',cd:'<path d="M6 9l6 6 6-6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 up:'<path d="M7 17L17 7M8 7h9v9"/>',down:'<path d="M7 7l10 10M17 8v9H8"/>',l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>',
 dl:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',ul:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/>',car:'<path d="M5 16l1.5-6h11L19 16M3 16h18v3H3zM7 19v1M17 19v1"/>',
@@ -169,7 +200,7 @@ const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice
 const mk=d=>d.slice(0,7),today=()=>ymd(new Date());
 let S={cards:[],tx:[],dreams:[],cur:'₽'};
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&Array.isArray(r.tx))S=Object.assign(S,r)}catch(e){}
-S.m=mk(today());let tab='home',F={q:'',t:'all'};
+S.m=mk(today());let tab='home',F={q:'',t:'all',c:'',d:''};
 const save=()=>{try{const{m,...r}=S;localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}};
 const NF=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),NC=new Intl.NumberFormat('ru-RU',{notation:'compact',maximumFractionDigits:1});
 const fmt=n=>(n<0?'−':'')+NF.format(Math.abs(n))+' '+S.cur;
@@ -194,24 +225,42 @@ const ring=(p,txt,sz=120)=>`<svg class="ring" viewBox="0 0 120 120" width="${sz}
 const mnav=()=>`<div class="mnav"><button class="ib" data-a="mp">${ic('l')}</button><b>${mlab(S.m)}</b><button class="ib" data-a="mn">${ic('r')}</button></div>`;
 const empty=(t,b,a)=>`<div class="empty">${t}<br>${b?`<button class="btn w" data-a="${a}">${ic('plus')}${b}</button>`:''}</div>`;
 function txRow(t){const c=cat(t),cd=cardOf(t.card);return `<div class="tx"><div class="bub">${ic(c[1])}</div><div class="nm"><b>${c[0]}</b><small>${esc(t.note||'')}${t.note?' · ':''}${cd?esc(cd.name):'Наличные'}</small></div><div class="am">${t.type=='in'?'+':'−'}${fmt(t.amt).replace('−','')}</div><button class="ib del" data-a="dtx" data-id="${t.id}">${ic('trash')}</button></div>`}
-function cardv(c,i){const t=txm(S.m).filter(x=>x.card==c.id);return `<div class="cardv glass v${i%3}"><div class="r"><b>${esc(c.name)}</b><button class="ib del" data-a="dcard" data-id="${c.id}">${ic('trash')}</button></div><div class="chipg"></div><div><div class="num">•••• ${c.l4||'••••'}</div><div class="bl" data-n="${bal(c)}">${fmt(bal(c))}</div><small>за месяц: +${NF.format(sum(t,'in'))} / −${NF.format(sum(t,'out'))}</small></div></div>`}
+function cardv(c,i,ro){const t=txm(S.m).filter(x=>x.card==c.id);return `<div class="cardv glass v${i%3}"><div class="r"><b>${esc(c.name)}</b>${ro?'':`<button class="ib del" data-a="dcard" data-id="${c.id}">${ic('trash')}</button>`}</div><div class="chipg"></div><div><div class="num">•••• ${c.l4||'••••'}</div><div class="bl" data-n="${bal(c)}">${fmt(bal(c))}</div><small>за месяц: +${NF.format(sum(t,'in'))} / −${NF.format(sum(t,'out'))}</small></div></div>`}
 function dreamHTML(d){const p=Math.min(1,d.saved/d.target),left=Math.max(0,d.target-d.saved);let n='';
 if(d.date&&left>0){const ms=new Date(d.date)-Date.now();n=ms<=0?'Срок прошёл':`Откладывать ~${fmt(left/Math.max(1,Math.ceil(ms/2629800000)))} в месяц`}
 return `<div class="glass p c6"><div class="dr"><div class="${p>=1?'done':''}">${ring(p,Math.round(p*100)+'%',96)}</div><div class="inf"><b>${esc(d.title)}</b><small>${fmt(d.saved)} из ${fmt(d.target)}</small><small>${p>=1?'Мечта достигнута':'Осталось '+fmt(left)}</small>${d.date?`<small>${n} · до ${new Date(d.date).toLocaleDateString('ru-RU')}</small>`:''}
 <div class="acts"><button class="btn" data-a="fund" data-id="${d.id}">${ic('plus')}Пополнить</button><button class="ib" data-a="ddream" data-id="${d.id}">${ic('trash')}</button></div></div></div></div>`}
+const fl=t=>!F.c||F.c==t.type+'.'+t.cat;
+const sh=n=>{const f=(v,u)=>v.toFixed(v>=10?0:1).replace(/\.0$/,'')+u;return n>=1e6?f(n/1e6,'м'):n>=1e3?f(n/1e3,'к'):String(Math.round(n))};
+function byDay(){const o={};txm(S.m).filter(fl).forEach(t=>{const d=o[t.date]=o[t.date]||{i:0,o:0,c:{}};d[t.type=='in'?'i':'o']+=t.amt;const k=cat(t)[1];d.c[k]=(d.c[k]||0)+t.amt});return o}
+function daySum(){if(!F.d)return `<p class="leg" style="margin-top:12px">Нажмите на день, чтобы увидеть все его операции.</p>`;
+const a=S.tx.filter(t=>t.date==F.d&&fl(t)),i=sum(a,'in'),o=sum(a,'out'),cs={};
+a.forEach(t=>{const k=t.type+'.'+t.cat;cs[k]=(cs[k]||0)+(t.type=='in'?t.amt:-t.amt)});
+return `<div class="ds"><div><b style="font-size:16px">${new Date(F.d+'T12:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</b><div class="mut" style="font-size:13px;margin-top:2px">${a.length?`Доходы +${fmt(i)} · расходы −${fmt(o)}`:'В этот день операций нет'}</div></div>
+${a.length?`<div class="chips">${Object.entries(cs).map(([k,v])=>{const[ty,c]=k.split('.'),x=CAT[ty][c]||CAT[ty].oth;return `<span class="chip">${ic(x[1])}${x[0]} <b>${v>0?'+':'−'}${NF.format(Math.abs(v))}</b></span>`}).join('')}</div>`:''}
+<div class="acts"><button class="btn w" data-a="atx" data-date="${F.d}">${ic('plus')}Добавить на этот день</button><button class="btn" data-a="day" data-date="${F.d}">Сбросить день</button></div></div>`}
+function calHTML(){const[y,mo]=S.m.split('-'),dim=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+6)%7,bd=byDay(),vals=Object.values(bd),mx=Math.max(1,...vals.flatMap(x=>[x.i,x.o])),mt=Math.max(1,...vals.map(x=>x.i+x.o)),op=S.calOpen!==false,td=today(),t=txm(S.m).filter(fl);
+let cells='<i></i>'.repeat(off);
+for(let d=1;d<=dim;d++){const ds=`${S.m}-${String(d).padStart(2,'0')}`,x=bd[ds],ics=x?Object.entries(x.c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>ic(k)).join(''):'';
+cells+=`<button class="cd${ds==td?' td':''}${ds==F.d?' sel':''}" data-a="day" data-date="${ds}" style="--k:${d};--a:${x?.05+(x.i+x.o)/mt*.2:.03}"><span class="n1">${d}</span><span class="ic3">${ics}</span><span class="am1">${x&&x.i?`<span>+${sh(x.i)}</span>`:''}${x&&x.o?`<em>−${sh(x.o)}</em>`:''}</span><span class="mb">${x?`<i style="width:${x.i?Math.max(8,x.i/mx*100):0}%"></i><i class="o" style="width:${x.o?Math.max(8,x.o/mx*100):0}%"></i>`:''}</span></button>`}
+const fcs=[['','Все типы','cal']].concat(Object.entries(CAT.out).map(([k,[l,i]])=>['out.'+k,l,i]),Object.entries(CAT.in).map(([k,[l,i]])=>['in.'+k,'+ '+l,i]));
+return `<div class="glass cal${op?'':' shut'}" id="cal"><div class="ch" data-a="cal"><h3>${ic('cal')}Календарь денег</h3><div class="chips"><span class="chip">${ic('up')}+${sh(sum(t,'in'))}</span><span class="chip">${ic('down')}−${sh(sum(t,'out'))}</span></div><span class="ib chv">${ic('cd')}</span></div>
+<div class="cw${op?'':' closed'}" id="calw"><div class="ci"><div class="fc">${fcs.map(([k,l,i])=>`<button data-a="fcat" data-v="${k}" class="${F.c==k?'on':''}">${ic(i)}${l}</button>`).join('')}</div>
+<div class="cwk">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<span>${d}</span>`).join('')}</div><div class="cgd">${cells}</div>
+<div class="leg">Значки — типы операций дня. Цифры: + доход, − расход. Полоски — доля от самого крупного дня.</div><div id="dsum">${daySum()}</div></div></div></div>`}
 const V={};
 V.home=()=>{const t=txm(S.m),inc=sum(t,'in'),out=sum(t,'out'),tt=total(),sv=inc>0?Math.max(0,Math.min(1,(inc-out)/inc)):0,h=new Date().getHours(),g=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер',ct=catTotals(t);
 return `${mnav()}<div class="glass hero"><div class="mut">${g}. Общий баланс</div><div class="huge" data-n="${tt}">${fmt(tt)}</div><div class="chips"><span class="chip">${ic('up')}Доходы <b>${fmt(inc)}</b></span><span class="chip">${ic('down')}Расходы <b>${fmt(out)}</b></span><span class="chip">${ic('coin')}Итого <b>${fmt(inc-out)}</b></span></div></div>
 <div class="g"><div class="glass p c4"><h3>${ic('coin')}Норма сбережений</h3><div class="dn">${ring(sv,Math.round(sv*100)+'%',130)}</div><p class="mut" style="text-align:center;margin-top:10px;font-size:13px">${inc?`Вы сохранили ${Math.round(sv*100)}% доходов`:'Добавьте доход за месяц'}</p></div>
 <div class="glass p c8"><h3>${ic('chart')}Расходы по категориям</h3>${out?`<div class="dn">${donut(ct,out,'расходы')}<div class="lgs">${legend(ct.slice(0,5),out)}</div></div>`:empty('В этом месяце расходов нет','Добавить операцию','atx')}</div></div>
-<div class="st">Карты</div>${S.cards.length?`<div class="hs" style="margin-bottom:14px">${S.cards.map(cardv).join('')}</div>`:`<div class="glass p" style="margin-bottom:14px">${empty('Добавьте карту, чтобы вести баланс','Добавить карту','acard')}</div>`}
+<div class="st">Карты</div>${S.cards.length?`<div class="cgrid">${S.cards.map((c,i)=>cardv(c,i,1)).join('')}</div>`:`<div class="glass p" style="margin-bottom:14px"><div class="empty">Карт пока нет. Добавить их можно в разделе «Карты».<br><button class="btn w" data-a="tab" data-v="cards" style="margin-top:14px">${ic('card')}Открыть «Карты»</button></div></div>`}
 <div class="g"><div class="glass p c6"><h3>${ic('list')}Последние операции</h3>${S.tx.length?[...S.tx].sort(cmp).slice(0,5).map(txRow).join(''):empty('Операций пока нет','Добавить операцию','atx')}</div>
 <div class="glass p c6"><h3>${ic('star')}Мечты</h3>${S.dreams.length?S.dreams.slice(0,3).map(d=>{const p=Math.min(1,d.saved/d.target);return `<div style="margin-bottom:16px"><div class="r" style="display:flex;justify-content:space-between"><b>${esc(d.title)}</b><span class="mut">${Math.round(p*100)}%</span></div><div class="bar"><i style="width:${p*100}%"></i></div></div>`}).join(''):empty('Поставьте первую цель','Добавить мечту','adream')}</div></div>`};
-const list=()=>{let a=txm(S.m).filter(t=>(F.t=='all'||t.type==F.t)&&(!F.q||((t.note||'')+cat(t)[0]).toLowerCase().includes(F.q.toLowerCase()))).sort(cmp);
+const list=()=>{let a=txm(S.m).filter(t=>(F.t=='all'||t.type==F.t)&&fl(t)&&(!F.d||t.date==F.d)&&(!F.q||((t.note||'')+cat(t)[0]).toLowerCase().includes(F.q.toLowerCase()))).sort(cmp);
 if(!a.length)return empty('Операций не найдено','Добавить операцию','atx');let d='',h='';
 a.forEach(t=>{if(t.date!=d){d=t.date;h+=`<div class="dh">${new Date(t.date).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</div>`}h+=txRow(t)});return h};
-V.ops=()=>`${mnav()}<div class="glass tool"><div class="srch">${ic('search')}<input id="q" class="in" placeholder="Поиск по заметке или категории" value="${esc(F.q)}"></div><div class="seg">${[['all','Все'],['in','Доходы'],['out','Расходы']].map(([k,l])=>`<button data-a="ft" data-v="${k}" class="${F.t==k?'on':''}">${l}</button>`).join('')}</div></div><div class="glass p" id="lst">${list()}</div>`;
-V.cards=()=>`<div class="st">Мои карты</div><div class="cgrid">${S.cards.map(cardv).join('')}<div class="glass add" data-a="acard">${ic('plus')}Добавить карту</div></div>
+V.ops=()=>`${mnav()}${calHTML()}<div class="glass tool"><div class="srch">${ic('search')}<input id="q" class="in" placeholder="Поиск по заметке или категории" value="${esc(F.q)}"></div><div class="seg">${[['all','Все'],['in','Доходы'],['out','Расходы']].map(([k,l])=>`<button data-a="ft" data-v="${k}" class="${F.t==k?'on':''}">${l}</button>`).join('')}</div></div><div class="glass p" id="lst">${list()}</div>`;
+V.cards=()=>`<div class="st">Мои карты</div><div class="cgrid">${S.cards.map((c,i)=>cardv(c,i)).join('')}<div class="glass add" data-a="acard">${ic('plus')}Добавить карту</div></div>
 <div class="glass p"><h3>${ic('coin')}Всего на картах и наличными</h3><div class="huge" style="margin:0" data-n="${total()}">${fmt(total())}</div></div>`;
 V.dreams=()=>`<div class="st">Мечты и цели</div><div class="g">${S.dreams.map(dreamHTML).join('')}<div class="glass add c6" data-a="adream">${ic('plus')}Добавить мечту</div></div>`;
 V.stats=()=>{const t=txm(S.m),inc=sum(t,'in'),o=sum(t,'out'),[y,mo]=S.m.split('-'),dim=new Date(y,mo,0).getDate(),cur=S.m==mk(today()),days=cur?new Date().getDate():dim,ct=catTotals(t);
@@ -249,13 +298,16 @@ const catHTML=ty=>Object.entries(CAT[ty]).map(([k,[l,i]],n)=>`<label class="cc">
 const num=v=>parseFloat(String(v).replace(',','.'));
 const A={
 tab(d){tab=d.v;window.scrollTo({top:0,behavior:'smooth'});render()},
-mp(){S.m=shift(S.m,-1);render(false)},mn(){S.m=shift(S.m,1);render(false)},
+mp(){S.m=shift(S.m,-1);F.d='';render(tab=='ops')},mn(){S.m=shift(S.m,1);F.d='';render(tab=='ops')},
 ft(d){F.t=d.v;render(false)},
-atx(){const m=modal('Новая операция',`<div class="sg"><label><input type="radio" name="type" value="out" checked><span>Расход</span></label><label><input type="radio" name="type" value="in"><span>Доход</span></label></div>
+cal(){S.calOpen=S.calOpen===false;save();$('#calw').classList.toggle('closed',!S.calOpen);$('#cal').classList.toggle('shut',!S.calOpen)},
+day(d){F.d=F.d==d.date?'':d.date;$$('.cd').forEach(e=>e.classList.toggle('sel',e.dataset.date==F.d));$('#dsum').innerHTML=daySum();$('#lst').innerHTML=list()},
+fcat(d){F.c=d.v;render(false)},
+atx(d){const dt=(d&&d.date)||(tab=='ops'&&F.d)||today();const m=modal('Новая операция',`<div class="sg"><label><input type="radio" name="type" value="out" checked><span>Расход</span></label><label><input type="radio" name="type" value="in"><span>Доход</span></label></div>
 <div class="fl"><input class="in amt" name="amt" type="number" step="0.01" min="0.01" placeholder="0" required inputmode="decimal"></div>
 <div class="fl"><small>Категория</small><div class="cg">${catHTML('out')}</div></div>
 <div class="fl"><small>Карта</small><select class="in" name="card">${S.cards.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}<option value="">Наличные</option></select></div>
-<div class="fl"><small>Дата</small><input class="in" type="date" name="date" value="${today()}" required></div>
+<div class="fl"><small>Дата</small><input class="in" type="date" name="date" value="${dt}" required></div>
 <div class="fl"><small>Заметка</small><input class="in" name="note" maxlength="60" placeholder="Необязательно"></div>`,'Сохранить',f=>{const a=num(f.amt);if(!(a>0))return false;
 S.tx.push({id:uid(),ts:Date.now(),type:f.type,amt:a,cat:f.cat,card:f.card,date:f.date,note:(f.note||'').trim()});S.m=mk(f.date);save();render(false)});
 $$('[name=type]',m).forEach(r=>r.onchange=()=>$('.cg',m).innerHTML=catHTML(r.value))},
