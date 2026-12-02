@@ -161,6 +161,14 @@ select.in option{background:#111;color:#fff}
 .ds{margin-top:14px;padding:14px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--ln);display:grid;gap:12px;animation:up .6s var(--e) both}
 .ds .acts{display:flex;gap:8px;flex-wrap:wrap}.ds .btn{padding:9px 15px;font-size:13px}
 @media(min-width:760px){.cal{padding:20px 18px}.cwk,.cgd{gap:6px}.cd{height:94px;font-size:11px;padding:7px 4px}.cd .n1{font-size:13px}.cd .ic3{height:14px}.cd .ic3 .i{width:13px;height:13px}.cd .am1{min-height:26px}}
+.mk{display:grid;place-items:center;width:11px;height:11px;border-radius:50%;background:#fff;color:#000;flex:none;font-size:7px;line-height:1;font-weight:400}
+.cd .ic3 .mk .i{width:7px;height:7px;stroke-width:2.8}.cd.sel .mk{background:#000;color:#fff}
+@media(min-width:760px){.mk{width:15px;height:15px;font-size:10px}.cd .ic3 .mk .i{width:10px;height:10px}}
+.ip{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:160px;overflow:auto;padding:2px}
+.ip input{display:none}.ip label{cursor:pointer}
+.ip span{display:grid;place-items:center;height:42px;border-radius:14px;background:rgba(255,255,255,.06);color:var(--m);transition:.3s var(--e)}
+.ip input:checked+span{background:#fff;color:#000;transform:scale(1.07)}
+.mh2{display:flex;justify-content:space-between;align-items:center;margin:20px 0 6px}.mh2 .btn{padding:8px 14px;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -189,18 +197,31 @@ film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M1
 bag:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>',dots:'<path d="M5 12h.01M12 12h.01M19 12h.01"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
 trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',gift:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v8h14v-8M8 8a2.5 2.5 0 110-5c2 0 4 5 4 5s2-5 4-5a2.5 2.5 0 110 5"/>',
 plane:'<path d="M21 3L3 10l7 3 3 7z"/>',laptop:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 00-5 2c0 3 5 1.5 5 4a3 3 0 01-5 2M12 6v2M12 16v2"/>',
-check:'<path d="M5 12l5 5 9-10"/>'
+check:'<path d="M5 12l5 5 9-10"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/>',
+bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 004 0"/>',tv:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',cloud:'<path d="M7 18a4 4 0 01-.5-8 5.5 5.5 0 0110.7 1A3.5 3.5 0 0117 18z"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',wifi:'<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 20h.01"/>',
+bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4M8 14h.01M16 14h.01"/>',train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4M9 14h.01M15 14h.01"/>',
+bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8L8 5H6"/>',fuel:'<path d="M4 21V4a1 1 0 011-1h8a1 1 0 011 1v17M3 21h12M14 9h2a2 2 0 012 2v5a1.5 1.5 0 003 0V8l-3-3M6 8h6"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>',flame:'<path d="M12 22a6 6 0 006-6c0-4-3-6-4-10-3 2-4 5-4 7-1-1-2-2-2-4-2 2-2 4-2 7a6 6 0 006 6z"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21h15"/>',
+dumbbell:'<path d="M6 7v10M3 10v4M18 7v10M21 10v4M6 12h12"/>',coffee:'<path d="M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 10h2a2 2 0 010 4h-2M8 2v3M12 2v3"/>',
+pill:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9 15l6-6"/>',paw:'<circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M8 18c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/>',
+gamepad:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15 11h.01M18 14h.01"/>',shirt:'<path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 01-8 0z"/>',
+scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 10M8 16L20 6"/>'
 };
 const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]||''}</svg>`;
 const CAT={out:{food:['Еда','cart'],trans:['Транспорт','car'],home:['Жильё','home'],fun:['Досуг','film'],hl:['Здоровье','heart'],shop:['Покупки','bag'],oth:['Прочее','dots']},
 in:{sal:['Зарплата','brief'],side:['Подработка','trend'],gift:['Подарки','gift'],oth:['Прочее','dots']}};
 const DI=[['star','Мечта'],['home','Дом'],['car','Авто'],['plane','Поездка'],['laptop','Техника'],['gift','Подарок'],['heart','Близким'],['coin','Накопить']];
 const KEY='capital.finance.v1',uid=()=>Math.random().toString(36).slice(2,9);
+const ICONS=['bell','tv','music','cloud','phone','wifi','bus','train','bike','car','fuel','bolt','drop','flame','home','key','shield','book','dumbbell','coffee','pill','paw','gamepad','shirt','scissors','cart','bag','gift','plane','heart','laptop','coin','card','film','star','brief','trend','repeat'];
+const REP={once:'Один раз',day:'Каждый день',week:'Каждую неделю',month:'Каждый месяц',year:'Каждый год'};
 const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const mk=d=>d.slice(0,7),today=()=>ymd(new Date());
-let S={cards:[],tx:[],dreams:[],cur:'₽'};
+let S={cards:[],tx:[],dreams:[],marks:[],cur:'₽'};
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&Array.isArray(r.tx))S=Object.assign(S,r)}catch(e){}
-S.m=mk(today());let tab='home',F={q:'',t:'all',c:'',d:''};
+const fix=()=>{S.cards.forEach(c=>{if(!c.since)c.since=today()});if(!Array.isArray(S.marks))S.marks=[]};fix();S.m=mk(today());let tab='home',F={q:'',t:'all',c:'',d:''};
 const save=()=>{try{const{m,...r}=S;localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}};
 const NF=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),NC=new Intl.NumberFormat('ru-RU',{notation:'compact',maximumFractionDigits:1});
 const fmt=n=>(n<0?'−':'')+NF.format(Math.abs(n))+' '+S.cur;
@@ -210,8 +231,9 @@ const mlab=(m,s)=>{const[y,o]=m.split('-');const t=new Date(y,o-1,1).toLocaleDat
 const txm=m=>S.tx.filter(t=>mk(t.date)==m),sum=(a,t)=>a.filter(x=>x.type==t).reduce((s,x)=>s+x.amt,0);
 const net=a=>a.reduce((s,t)=>s+(t.type=='in'?t.amt:-t.amt),0);
 const cardOf=id=>S.cards.find(c=>c.id==id);
-const bal=c=>c.start+net(S.tx.filter(t=>t.card==c.id));
-const total=()=>S.cards.reduce((s,c)=>s+bal(c),0)+net(S.tx.filter(t=>!cardOf(t.card)));
+const cnt=t=>{const c=cardOf(t.card);return t.date<=today()&&(!c||t.date>=c.since)};
+const bal=c=>c.start+net(S.tx.filter(t=>t.card==c.id&&cnt(t)));
+const total=()=>S.cards.reduce((s,c)=>s+bal(c),0)+net(S.tx.filter(t=>!cardOf(t.card)&&cnt(t)));
 const cmp=(a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts;
 const cat=t=>CAT[t.type][t.cat]||['Прочее','dots'];
 function catTotals(a){const o={};a.filter(t=>t.type=='out').forEach(t=>o[t.cat]=(o[t.cat]||0)+t.amt);
@@ -225,11 +247,24 @@ const ring=(p,txt,sz=120)=>`<svg class="ring" viewBox="0 0 120 120" width="${sz}
 const mnav=()=>`<div class="mnav"><button class="ib" data-a="mp">${ic('l')}</button><b>${mlab(S.m)}</b><button class="ib" data-a="mn">${ic('r')}</button></div>`;
 const empty=(t,b,a)=>`<div class="empty">${t}<br>${b?`<button class="btn w" data-a="${a}">${ic('plus')}${b}</button>`:''}</div>`;
 function txRow(t){const c=cat(t),cd=cardOf(t.card);return `<div class="tx"><div class="bub">${ic(c[1])}</div><div class="nm"><b>${c[0]}</b><small>${esc(t.note||'')}${t.note?' · ':''}${cd?esc(cd.name):'Наличные'}</small></div><div class="am">${t.type=='in'?'+':'−'}${fmt(t.amt).replace('−','')}</div><button class="ib del" data-a="dtx" data-id="${t.id}">${ic('trash')}</button></div>`}
-function cardv(c,i,ro){const t=txm(S.m).filter(x=>x.card==c.id);return `<div class="cardv glass v${i%3}"><div class="r"><b>${esc(c.name)}</b>${ro?'':`<button class="ib del" data-a="dcard" data-id="${c.id}">${ic('trash')}</button>`}</div><div class="chipg"></div><div><div class="num">•••• ${c.l4||'••••'}</div><div class="bl" data-n="${bal(c)}">${fmt(bal(c))}</div><small>за месяц: +${NF.format(sum(t,'in'))} / −${NF.format(sum(t,'out'))}</small></div></div>`}
+function cardv(c,i,ro){const t=txm(S.m).filter(x=>x.card==c.id);return `<div class="cardv glass v${i%3}"><div class="r"><b>${esc(c.name)}</b>${ro?'':`<div style="display:flex;gap:6px"><button class="ib del" data-a="ebal" data-id="${c.id}" aria-label="Изменить баланс">${ic('edit')}</button><button class="ib del" data-a="dcard" data-id="${c.id}" aria-label="Удалить карту">${ic('trash')}</button></div>`}</div><div class="chipg"></div><div><div class="num">•••• ${c.l4||'••••'}</div><div class="bl" data-n="${bal(c)}">${fmt(bal(c))}</div><small>за месяц: +${NF.format(sum(t,'in'))} / −${NF.format(sum(t,'out'))}</small></div></div>`}
 function dreamHTML(d){const p=Math.min(1,d.saved/d.target),left=Math.max(0,d.target-d.saved);let n='';
 if(d.date&&left>0){const ms=new Date(d.date)-Date.now();n=ms<=0?'Срок прошёл':`Откладывать ~${fmt(left/Math.max(1,Math.ceil(ms/2629800000)))} в месяц`}
 return `<div class="glass p c6"><div class="dr"><div class="${p>=1?'done':''}">${ring(p,Math.round(p*100)+'%',96)}</div><div class="inf"><b>${esc(d.title)}</b><small>${fmt(d.saved)} из ${fmt(d.target)}</small><small>${p>=1?'Мечта достигнута':'Осталось '+fmt(left)}</small>${d.date?`<small>${n} · до ${new Date(d.date).toLocaleDateString('ru-RU')}</small>`:''}
 <div class="acts"><button class="btn" data-a="fund" data-id="${d.id}">${ic('plus')}Пополнить</button><button class="ib" data-a="ddream" data-id="${d.id}">${ic('trash')}</button></div></div></div></div>`}
+const fm=m=>!F.c||F.c==m.kind+'.'+(m.cat||'oth');
+const mi=m=>m.em?`<span>${esc(m.em)}</span>`:ic(m.ic);
+function occ(m,ds){if(ds<m.start||(m.end&&ds>m.end))return false;const n=Math.max(1,m.n||1);if(m.rep=='once')return ds==m.start;
+const a=new Date(m.start+'T12:00'),b=new Date(ds+'T12:00');
+if(m.rep=='day'||m.rep=='week')return Math.round((b-a)/864e5)%(n*(m.rep=='week'?7:1))==0;
+const last=new Date(b.getFullYear(),b.getMonth()+1,0).getDate(),dd=b.getDate()==Math.min(a.getDate(),last);
+if(m.rep=='month')return dd&&((b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth())%n==0;
+return dd&&b.getMonth()==a.getMonth()&&(b.getFullYear()-a.getFullYear())%n==0}
+function nextOcc(m){const t=new Date();for(let i=0;i<800;i++){const d=ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()+i));if(occ(m,d))return d}return''}
+function dayMarks(){const ms=S.marks.filter(m=>fm(m)&&occ(m,F.d));return ms.length?`<div>${ms.map(m=>{const dn=(m.done||[]).includes(F.d);return `<div class="tx"><div class="bub">${mi(m)}</div><div class="nm"><b>${esc(m.title)}</b><small>${REP[m.rep]}${m.amt?` · план ${m.kind=='in'?'+':'−'}${fmt(m.amt)}`:''}</small></div>${m.amt?(dn?`<span class="chip">${ic('check')}Проведено</span>`:`<button class="btn" data-a="pay" data-id="${m.id}" data-date="${F.d}">Провести</button>`):''}</div>`}).join('')}</div>`:''}
+function markList(){const h=`<div class="mh2"><b>Метки и платежи</b><button class="btn" data-a="amark">${ic('plus')}Добавить</button></div>`;
+if(!S.marks.length)return `<div class="mkl">${h}<p class="leg">Отмечайте подписки, проездные и другие регулярные платежи: выберите значок и как часто он повторяется, и он появится на нужных днях.</p></div>`;
+return `<div class="mkl">${h}${S.marks.map(m=>{const n=nextOcc(m);return `<div class="tx"><div class="bub">${mi(m)}</div><div class="nm"><b>${esc(m.title)}</b><small>${REP[m.rep]}${m.n>1?' · шаг '+m.n:''} · ${n?'ближайшее '+new Date(n+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'завершено'}</small></div>${m.amt?`<div class="am">${m.kind=='in'?'+':'−'}${fmt(m.amt)}</div>`:''}<button class="ib del" data-a="dmark" data-id="${m.id}" aria-label="Удалить метку">${ic('trash')}</button></div>`}).join('')}</div>`}
 const fl=t=>!F.c||F.c==t.type+'.'+t.cat;
 const sh=n=>{const f=(v,u)=>v.toFixed(v>=10?0:1).replace(/\.0$/,'')+u;return n>=1e6?f(n/1e6,'м'):n>=1e3?f(n/1e3,'к'):String(Math.round(n))};
 function byDay(){const o={};txm(S.m).filter(fl).forEach(t=>{const d=o[t.date]=o[t.date]||{i:0,o:0,c:{}};d[t.type=='in'?'i':'o']+=t.amt;const k=cat(t)[1];d.c[k]=(d.c[k]||0)+t.amt});return o}
@@ -238,16 +273,16 @@ const a=S.tx.filter(t=>t.date==F.d&&fl(t)),i=sum(a,'in'),o=sum(a,'out'),cs={};
 a.forEach(t=>{const k=t.type+'.'+t.cat;cs[k]=(cs[k]||0)+(t.type=='in'?t.amt:-t.amt)});
 return `<div class="ds"><div><b style="font-size:16px">${new Date(F.d+'T12:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</b><div class="mut" style="font-size:13px;margin-top:2px">${a.length?`Доходы +${fmt(i)} · расходы −${fmt(o)}`:'В этот день операций нет'}</div></div>
 ${a.length?`<div class="chips">${Object.entries(cs).map(([k,v])=>{const[ty,c]=k.split('.'),x=CAT[ty][c]||CAT[ty].oth;return `<span class="chip">${ic(x[1])}${x[0]} <b>${v>0?'+':'−'}${NF.format(Math.abs(v))}</b></span>`}).join('')}</div>`:''}
-<div class="acts"><button class="btn w" data-a="atx" data-date="${F.d}">${ic('plus')}Добавить на этот день</button><button class="btn" data-a="day" data-date="${F.d}">Сбросить день</button></div></div>`}
+${dayMarks()}<div class="acts"><button class="btn w" data-a="atx" data-date="${F.d}">${ic('plus')}Операцию на этот день</button><button class="btn" data-a="amark" data-date="${F.d}">${ic('bell')}Метка</button><button class="btn" data-a="day" data-date="${F.d}">Сбросить день</button></div></div>`}
 function calHTML(){const[y,mo]=S.m.split('-'),dim=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+6)%7,bd=byDay(),vals=Object.values(bd),mx=Math.max(1,...vals.flatMap(x=>[x.i,x.o])),mt=Math.max(1,...vals.map(x=>x.i+x.o)),op=S.calOpen!==false,td=today(),t=txm(S.m).filter(fl);
 let cells='<i></i>'.repeat(off);
-for(let d=1;d<=dim;d++){const ds=`${S.m}-${String(d).padStart(2,'0')}`,x=bd[ds],ics=x?Object.entries(x.c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>ic(k)).join(''):'';
+for(let d=1;d<=dim;d++){const ds=`${S.m}-${String(d).padStart(2,'0')}`,x=bd[ds],ics=S.marks.filter(m=>fm(m)&&occ(m,ds)).map(m=>`<b class="mk">${mi(m)}</b>`).concat(x?Object.entries(x.c).sort((a,b)=>b[1]-a[1]).map(([k])=>ic(k)):[]).slice(0,3).join('');
 cells+=`<button class="cd${ds==td?' td':''}${ds==F.d?' sel':''}" data-a="day" data-date="${ds}" style="--k:${d};--a:${x?.05+(x.i+x.o)/mt*.2:.03}"><span class="n1">${d}</span><span class="ic3">${ics}</span><span class="am1">${x&&x.i?`<span>+${sh(x.i)}</span>`:''}${x&&x.o?`<em>−${sh(x.o)}</em>`:''}</span><span class="mb">${x?`<i style="width:${x.i?Math.max(8,x.i/mx*100):0}%"></i><i class="o" style="width:${x.o?Math.max(8,x.o/mx*100):0}%"></i>`:''}</span></button>`}
 const fcs=[['','Все типы','cal']].concat(Object.entries(CAT.out).map(([k,[l,i]])=>['out.'+k,l,i]),Object.entries(CAT.in).map(([k,[l,i]])=>['in.'+k,'+ '+l,i]));
 return `<div class="glass cal${op?'':' shut'}" id="cal"><div class="ch" data-a="cal"><h3>${ic('cal')}Календарь денег</h3><div class="chips"><span class="chip">${ic('up')}+${sh(sum(t,'in'))}</span><span class="chip">${ic('down')}−${sh(sum(t,'out'))}</span></div><span class="ib chv">${ic('cd')}</span></div>
 <div class="cw${op?'':' closed'}" id="calw"><div class="ci"><div class="fc">${fcs.map(([k,l,i])=>`<button data-a="fcat" data-v="${k}" class="${F.c==k?'on':''}">${ic(i)}${l}</button>`).join('')}</div>
 <div class="cwk">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<span>${d}</span>`).join('')}</div><div class="cgd">${cells}</div>
-<div class="leg">Значки — типы операций дня. Цифры: + доход, − расход. Полоски — доля от самого крупного дня.</div><div id="dsum">${daySum()}</div></div></div></div>`}
+<div class="leg">Значки — типы операций дня. Цифры: + доход, − расход. Полоски — доля от самого крупного дня.</div><div id="dsum">${daySum()}</div>${markList()}</div></div></div>`}
 const V={};
 V.home=()=>{const t=txm(S.m),inc=sum(t,'in'),out=sum(t,'out'),tt=total(),sv=inc>0?Math.max(0,Math.min(1,(inc-out)/inc)):0,h=new Date().getHours(),g=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер',ct=catTotals(t);
 return `${mnav()}<div class="glass hero"><div class="mut">${g}. Общий баланс</div><div class="huge" data-n="${tt}">${fmt(tt)}</div><div class="chips"><span class="chip">${ic('up')}Доходы <b>${fmt(inc)}</b></span><span class="chip">${ic('down')}Расходы <b>${fmt(out)}</b></span><span class="chip">${ic('coin')}Итого <b>${fmt(inc-out)}</b></span></div></div>
@@ -266,7 +301,7 @@ V.dreams=()=>`<div class="st">Мечты и цели</div><div class="g">${S.dre
 V.stats=()=>{const t=txm(S.m),inc=sum(t,'in'),o=sum(t,'out'),[y,mo]=S.m.split('-'),dim=new Date(y,mo,0).getDate(),cur=S.m==mk(today()),days=cur?new Date().getDate():dim,ct=catTotals(t);
 const ms=[-5,-4,-3,-2,-1,0].map(n=>shift(S.m,n)),dt=ms.map(m=>{const a=txm(m);return{m,i:sum(a,'in'),o:sum(a,'out')}}),mx=Math.max(1,...dt.flatMap(x=>[x.i,x.o]));
 const bars=`<svg class="bars" viewBox="0 0 320 150">`+dt.map((x,i)=>{const X=i*53+8,hi=x.i/mx*100,ho=x.o/mx*100;return `<rect class="b" x="${X}" y="${118-hi}" width="17" height="${hi}" rx="5" fill="#fff" style="animation-delay:${i*80}ms"/><rect class="b" x="${X+20}" y="${118-ho}" width="17" height="${ho}" rx="5" fill="rgba(255,255,255,.3)" style="animation-delay:${i*80+40}ms"/><text x="${X+18}" y="140" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="10">${mlab(x.m,1).replace('.','')}</text>`}).join('')+`</svg>`;
-const tt=total(),pts=[];for(let i=29;i>=0;i--){const d=ymd(new Date(Date.now()-i*864e5));pts.push(tt-net(S.tx.filter(x=>x.date>d)))}
+const tt=total(),pts=[];for(let i=29;i>=0;i--){const d=ymd(new Date(Date.now()-i*864e5));pts.push(tt-net(S.tx.filter(x=>cnt(x)&&x.date>d)))}
 const mn=Math.min(...pts),mxp=Math.max(...pts),rg=mxp-mn||1,xy=pts.map((v,i)=>[i*(300/29)+10,100-(v-mn)/rg*80+10]),pa='M'+xy.map(p=>p.join(',')).join(' L');
 const line=`<svg class="bars" viewBox="0 0 320 130"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="ar" d="${pa} L310,120 L10,120Z" fill="url(#lg)"/><path class="ln" pathLength="1" d="${pa}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${xy[29][0]}" cy="${xy[29][1]}" r="4.5" fill="#fff"/></svg>`;
 const dsp={};t.filter(x=>x.type=='out').forEach(x=>dsp[+x.date.slice(8)]=(dsp[+x.date.slice(8)]||0)+x.amt);const dm=Math.max(1,...Object.values(dsp),1),off=(new Date(y,mo-1,1).getDay()+6)%7;
@@ -303,6 +338,24 @@ ft(d){F.t=d.v;render(false)},
 cal(){S.calOpen=S.calOpen===false;save();$('#calw').classList.toggle('closed',!S.calOpen);$('#cal').classList.toggle('shut',!S.calOpen)},
 day(d){F.d=F.d==d.date?'':d.date;$$('.cd').forEach(e=>e.classList.toggle('sel',e.dataset.date==F.d));$('#dsum').innerHTML=daySum();$('#lst').innerHTML=list()},
 fcat(d){F.c=d.v;render(false)},
+amark(d){const dt=(d&&d.date)||F.d||today();const m=modal('Новая метка',`<div class="sg"><label><input type="radio" name="kind" value="out" checked><span>Расход</span></label><label><input type="radio" name="kind" value="in"><span>Доход</span></label></div>
+<div class="fl"><small>Название</small><input class="in" name="title" maxlength="30" placeholder="Например, Подписка или Проездной" required></div>
+<div class="fl"><small>Значок: выберите любой</small><div class="ip">${ICONS.map((k,n)=>`<label><input type="radio" name="ic" value="${k}" ${n?'':'checked'}><span>${ic(k)}</span></label>`).join('')}</div></div>
+<div class="fl"><small>Или свой эмодзи (заменит значок)</small><input class="in" name="em" maxlength="8" placeholder="Например, 🎬"></div>
+<div class="fl"><small>Сумма (необязательно)</small><input class="in" name="amt" type="number" step="0.01" min="0" inputmode="decimal"></div>
+<div class="fl"><small>Категория</small><div class="cg">${catHTML('out')}</div></div>
+<div class="fl"><small>Карта</small><select class="in" name="card">${S.cards.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}<option value="">Наличные</option></select></div>
+<div class="fl"><small>Как часто повторять</small><select class="in" name="rep">${Object.entries(REP).map(([k,v])=>`<option value="${k}" ${k=='month'?'selected':''}>${v}</option>`).join('')}</select></div>
+<div class="fl"><small>Шаг: 1 — каждый раз, 2 — через один, 3 — через два…</small><input class="in" name="n" type="number" min="1" value="1"></div>
+<div class="fl"><small>Первая дата</small><input class="in" type="date" name="start" value="${dt}" required></div>
+<div class="fl"><small>Повторять до (необязательно)</small><input class="in" type="date" name="end"></div>`,'Сохранить метку',f=>{
+const t=f.title.trim();if(!t)return false;const a=num(f.amt)||0;
+S.marks.push({id:uid(),kind:f.kind,title:t,ic:f.ic,em:(f.em||'').trim(),amt:a>0?a:0,cat:f.cat,card:f.card,rep:f.rep,n:Math.max(1,parseInt(f.n)||1),start:f.start,end:f.end||'',done:[]});S.m=mk(f.start);save();render(false)});
+$$('[name=kind]',m).forEach(r=>r.onchange=()=>$('.cg',m).innerHTML=catHTML(r.value))},
+dmark(d){if(confirm('Удалить метку?')){S.marks=S.marks.filter(x=>x.id!=d.id);save();render(false)}},
+pay(d){const m=S.marks.find(x=>x.id==d.id);if(!m)return;S.tx.push({id:uid(),ts:Date.now(),type:m.kind,amt:m.amt,cat:m.cat||'oth',card:cardOf(m.card)?m.card:'',date:d.date,note:m.title});(m.done=m.done||[]).push(d.date);save();render(false)},
+ebal(d){const c=cardOf(d.id);if(!c)return;modal('Баланс карты «'+esc(c.name)+'»',`<div class="fl"><small>Сколько на карте сейчас</small><input class="in amt" name="b" type="number" step="0.01" value="${bal(c)}" required></div><p class="leg" style="margin:-4px 0 12px">Укажите баланс на сегодня. Операции за прошлые дни на него не влияют.</p>`,'Сохранить',f=>{
+const v=num(f.b);if(isNaN(v))return false;c.since=today();c.start=v-net(S.tx.filter(t=>t.card==c.id&&t.date==today()));save();render(false)})},
 atx(d){const dt=(d&&d.date)||(tab=='ops'&&F.d)||today();const m=modal('Новая операция',`<div class="sg"><label><input type="radio" name="type" value="out" checked><span>Расход</span></label><label><input type="radio" name="type" value="in"><span>Доход</span></label></div>
 <div class="fl"><input class="in amt" name="amt" type="number" step="0.01" min="0.01" placeholder="0" required inputmode="decimal"></div>
 <div class="fl"><small>Категория</small><div class="cg">${catHTML('out')}</div></div>
@@ -313,8 +366,8 @@ S.tx.push({id:uid(),ts:Date.now(),type:f.type,amt:a,cat:f.cat,card:f.card,date:f
 $$('[name=type]',m).forEach(r=>r.onchange=()=>$('.cg',m).innerHTML=catHTML(r.value))},
 acard(){modal('Новая карта',`<div class="fl"><small>Название</small><input class="in" name="name" maxlength="24" placeholder="Например, Основная" required></div>
 <div class="fl"><small>Последние 4 цифры (необязательно)</small><input class="in" name="l4" pattern="\\d{4}" maxlength="4" inputmode="numeric"></div>
-<div class="fl"><small>Текущий баланс</small><input class="in" name="start" type="number" step="0.01" value="0" required></div>`,'Добавить карту',f=>{
-S.cards.push({id:uid(),name:f.name.trim(),l4:f.l4||'',start:num(f.start)||0});save();render(false)})},
+<div class="fl"><small>Баланс на сегодня</small><input class="in" name="start" type="number" step="0.01" value="0" required></div><p class="leg" style="margin:-4px 0 12px">Укажите, сколько на карте сейчас. Операции за прошлые дни на баланс не влияют: они уже учтены в этой сумме.</p>`,'Добавить карту',f=>{
+S.cards.push({id:uid(),name:f.name.trim(),l4:f.l4||'',start:num(f.start)||0,since:today()});save();render(false)})},
 adream(){modal('Новая мечта',`<div class="fl"><small>Что хотите?</small><input class="in" name="title" maxlength="40" placeholder="Например, Поездка в Японию" required></div>
 <div class="fl"><small>Сколько нужно</small><input class="in" name="target" type="number" step="0.01" min="1" required></div>
 <div class="fl"><small>Уже накоплено</small><input class="in" name="saved" type="number" step="0.01" min="0" value="0"></div>
@@ -326,13 +379,13 @@ dtx(d){S.tx=S.tx.filter(t=>t.id!=d.id);save();render(false)},
 dcard(d){if(confirm('Удалить карту вместе с её операциями?')){S.tx=S.tx.filter(t=>t.card!=d.id);S.cards=S.cards.filter(c=>c.id!=d.id);save();render(false)}},
 ddream(d){if(confirm('Удалить мечту?')){S.dreams=S.dreams.filter(x=>x.id!=d.id);save();render(false)}},
 exp(){const{m,...r}=S,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,1)],{type:'application/json'}));a.download='capital-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},
-reset(){if(confirm('Удалить все данные безвозвратно?')){S={cards:[],tx:[],dreams:[],cur:S.cur,m:S.m};save();render(false)}}
+reset(){if(confirm('Удалить все данные безвозвратно?')){S={cards:[],tx:[],dreams:[],marks:[],cur:S.cur,m:S.m};save();render(false)}}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset)});
 document.addEventListener('input',e=>{if(e.target.id=='q'){F.q=e.target.value;$('#lst').innerHTML=list()}});
 document.addEventListener('change',e=>{
 if(e.target.id=='cur'){S.cur=e.target.value;save();render(false)}
-if(e.target.id=='imp'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.tx)||!Array.isArray(j.cards))throw 0;S=Object.assign({cards:[],tx:[],dreams:[],cur:'₽'},j,{m:mk(today())});save();render(false);alert('Данные загружены')}catch(x){alert('Не удалось прочитать файл')}};r.readAsText(f)}});
+if(e.target.id=='imp'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.tx)||!Array.isArray(j.cards))throw 0;S=Object.assign({cards:[],tx:[],dreams:[],marks:[],cur:'₽'},j,{m:mk(today())});fix();save();render(false);alert('Данные загружены')}catch(x){alert('Не удалось прочитать файл')}};r.readAsText(f)}});
 document.addEventListener('pointermove',e=>{const g=e.target.closest?.('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}});
 render();
 </script>
