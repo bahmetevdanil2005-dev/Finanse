@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Капитал — анализ финансов</title>
+<style>
+:root{--m:rgba(255,255,255,.55);--ln:rgba(255,255,255,.12);--e:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#000}
+body{min-height:100vh;background:#000;color:#fff;font:15px/1.4 "SF Pro Display",-apple-system,"Inter","Segoe UI",system-ui,sans-serif;overflow-x:hidden;padding:0 16px 130px;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#000}
+.bg i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 65%);filter:blur(50px);animation:fl 20s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:60vmax;height:60vmax;left:-25vmax;top:-30vmax}
+.bg i:nth-child(2){width:50vmax;height:50vmax;right:-25vmax;top:35vh;animation-delay:-7s}
+.bg i:nth-child(3){width:45vmax;height:45vmax;left:15vw;bottom:-32vmax;animation-delay:-13s}
+@keyframes fl{to{transform:translate(9vmax,7vmax) scale(1.25)}}
+.wrap{max-width:1000px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 18px) 0 14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650;font-size:19px;letter-spacing:-.03em}
+.logo .i{width:34px;height:34px;padding:8px;border-radius:12px;background:#fff;color:#000;stroke-width:2}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.glass{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.55)}
+.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.12),transparent 55%);pointer-events:none}
+.glass::after{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.13),transparent 60%);opacity:0;transition:opacity .45s;pointer-events:none}
+.glass:hover::after{opacity:1}
+.p{padding:20px}
+#app{animation:vin .7s var(--e)}
+#app .glass,#app .mnav,#app .st{animation:up .9s var(--e) both;animation-delay:calc(var(--i,0)*70ms)}
+#app.still,#app.still .glass,#app.still .mnav,#app.still .st{animation:none}
+@keyframes vin{from{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(22px) scale(.98)}}
+.g{display:grid;gap:14px;grid-template-columns:repeat(12,1fr);margin-bottom:14px}
+.g>*{grid-column:span 12}
+@media(min-width:760px){.g>.c4{grid-column:span 4}.g>.c6{grid-column:span 6}.g>.c8{grid-column:span 8}}
+h3{font-size:13px;font-weight:500;color:var(--m);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.st{font-size:28px;font-weight:650;letter-spacing:-.04em;margin:6px 0 14px}
+.mut{color:var(--m)}.hero{margin-bottom:14px;padding:26px 24px}
+.huge{font-size:clamp(38px,9vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1.05;margin:6px 0 16px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--ln);font-size:13px}
+.chip .i{width:15px;height:15px}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}
+.mnav b{font-size:16px;font-weight:600}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--ln);transition:.3s var(--e)}
+.ib:hover{background:rgba(255,255,255,.18);transform:scale(1.08)}.ib:active{transform:scale(.92)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:.35s var(--e);font-weight:550}
+.btn:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.w{background:#fff;color:#000;border-color:#fff}.btn.w:hover{background:#e8e8e8}
+.btn.big{width:100%;padding:15px;font-size:16px;margin-top:6px}
+.in{width:100%;padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--ln);outline:0;transition:.3s}
+.in:focus{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.11)}
+select.in option{background:#111;color:#fff}
+.fl{display:grid;gap:6px;margin-bottom:12px}.fl>small{color:var(--m);font-size:12px}
+.amt{font-size:30px;font-weight:650;text-align:center;letter-spacing:-.03em}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.07);margin-bottom:12px}
+.sg label{cursor:pointer}.sg input,.cc input{display:none}
+.sg span{display:block;text-align:center;padding:10px;border-radius:99px;color:var(--m);transition:.35s var(--e)}
+.sg input:checked+span{background:#fff;color:#000;font-weight:600}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cc span{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid transparent;color:var(--m);cursor:pointer;transition:.3s var(--e);text-align:center}
+.cc small{font-size:10.5px}
+.cc input:checked+span{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5);color:#fff;transform:scale(1.05)}
+.mo{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);opacity:0;transition:.35s}
+.mo.on{opacity:1}
+.md{width:100%;max-width:440px;max-height:92vh;overflow:auto;padding:22px;transform:translateY(40px) scale(.94);transition:.5s var(--e);background:linear-gradient(135deg,rgba(40,40,40,.85),rgba(12,12,12,.9))}
+.mo.on .md{transform:none}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:19px}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--ln)}
+.tx:first-of-type{border-top:0}
+.bub{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid var(--ln);flex:none}
+.tx .nm{flex:1;min-width:0}.tx .nm b{display:block;font-weight:550}.tx .nm small{color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.tx .am{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx .del{opacity:0;width:30px;height:30px}.tx:hover .del{opacity:1}
+@media(hover:none){.tx .del{opacity:.6}}
+.dh{font-size:12px;color:var(--m);padding:12px 0 2px}
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;padding:14px}
+.tool .srch{flex:1;min-width:180px;position:relative}.tool .srch .i{position:absolute;left:14px;top:12px;color:var(--m)}.tool .srch input{padding-left:42px}
+.seg{display:flex;gap:6px}.seg button{padding:9px 15px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--m);transition:.3s var(--e)}
+.seg button.on{background:#fff;color:#000;font-weight:600}
+.hs{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}.hs>*{scroll-snap-align:start}
+.cgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-bottom:14px}
+.cardv{flex:none;width:100%;max-width:340px;aspect-ratio:1.6;padding:20px;display:flex;flex-direction:column;justify-content:space-between;border-radius:26px}
+.hs .cardv{width:270px}
+.cardv.v1{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 60%),repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.05) 14px 15px)}
+.cardv.v2{background:radial-gradient(120% 120% at 100% 0%,rgba(255,255,255,.3),rgba(255,255,255,.03) 60%)}
+.cardv .r{display:flex;justify-content:space-between;align-items:center}
+.cardv .num{letter-spacing:.16em;color:var(--m);font-size:13px}
+.cardv .bl{font-size:25px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cardv small{color:var(--m)}
+.cardv .chipg{width:36px;height:27px;border-radius:7px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.4));opacity:.85}
+.cardv .del{width:30px;height:30px}
+.add{display:grid;place-items:center;text-align:center;gap:8px;min-height:150px;border-style:dashed;cursor:pointer;color:var(--m);transition:.35s var(--e)}
+.add:hover{color:#fff;transform:translateY(-3px)}
+.add .i{width:30px;height:30px}
+.empty{text-align:center;padding:26px 10px;color:var(--m)}.empty .btn{margin-top:14px}
+.don,.ring{display:block}.don{width:150px;flex:none}
+.sl{animation:sl 1.1s var(--e) both}@keyframes sl{from{stroke-dasharray:0 999}}
+.arc{animation:arc 1.4s var(--e) both}@keyframes arc{from{stroke-dasharray:0 1}}
+.dn{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}.lgs{flex:1;min-width:210px}
+.lg{display:flex;align-items:center;gap:9px;padding:6px 0;font-size:13.5px}.lg>span:nth-child(3){flex:1}
+.lg b{font-weight:550;font-variant-numeric:tabular-nums}.lg .i{width:16px;height:16px;color:var(--m)}
+.dot{width:9px;height:9px;border-radius:50%;background:#fff;flex:none}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px;transform-origin:left;animation:sx 1.2s var(--e) both}
+@keyframes sx{from{transform:scaleX(0)}}
+.dr{display:flex;gap:16px;align-items:center}.dr .inf{flex:1;min-width:0}.dr b{font-size:18px;font-weight:600;display:block;margin-bottom:2px}
+.dr small{color:var(--m);display:block}.dr .acts{display:flex;gap:8px;margin-top:12px}
+.dr .btn{padding:8px 14px;font-size:13px}
+.done{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{filter:drop-shadow(0 0 10px rgba(255,255,255,.9))}}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kp>div{padding:14px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--ln)}
+.kp b{display:block;font-size:20px;font-weight:650;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}.kp small{color:var(--m)}
+.bars{width:100%}.bars .b{transform-box:fill-box;transform-origin:bottom;animation:sy 1s var(--e) both}
+@keyframes sy{from{transform:scaleY(0)}}
+.ln{stroke-dasharray:1;animation:dash 2s var(--e) both}@keyframes dash{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ar{animation:vin 2s .6s both}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.heat i{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:11px;font-style:normal;animation:vin .8s both;transition:.3s}
+.heat i:hover{transform:scale(1.15)}.heat .wd{background:none;aspect-ratio:auto;color:var(--m)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--ln)}.set:first-of-type{border-top:0}
+.set .in{width:auto}
+.island{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:2px;padding:6px;border-radius:99px;animation:isl 1s .2s var(--e) both}
+@keyframes isl{from{opacity:0;transform:translate(-50%,60px)}}
+.island button{height:42px;min-width:42px;padding:0 11px;border-radius:99px;display:flex;align-items:center;justify-content:center;color:var(--m);transition:.5s var(--e);position:relative;z-index:1}
+.island button span{max-width:0;overflow:hidden;opacity:0;white-space:nowrap;font-size:13.5px;font-weight:600;transition:.5s var(--e)}
+.island button.on{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);color:#fff}
+.island button.on span{max-width:80px;opacity:1;margin-left:7px}
+.island button:active{transform:scale(.9)}
+.island .plus{background:#fff;color:#000;margin:0 4px;min-width:46px;height:46px;border-radius:50%;padding:0}
+.island .plus:hover{transform:rotate(90deg) scale(1.08)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"></div>
+    <button class="ib" data-a="tab" data-v="set" id="gear"></button>
+  </header>
+  <main id="app"></main>
+</div>
+<nav class="island glass" id="isl"></nav>
+
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const P={
+home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+card:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',gear:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+up:'<path d="M7 17L17 7M8 7h9v9"/>',down:'<path d="M7 7l10 10M17 8v9H8"/>',l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>',
+dl:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',ul:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/>',car:'<path d="M5 16l1.5-6h11L19 16M3 16h18v3H3zM7 19v1M17 19v1"/>',
+film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M16 4v16"/>',heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>',
+bag:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>',dots:'<path d="M5 12h.01M12 12h.01M19 12h.01"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',gift:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v8h14v-8M8 8a2.5 2.5 0 110-5c2 0 4 5 4 5s2-5 4-5a2.5 2.5 0 110 5"/>',
+plane:'<path d="M21 3L3 10l7 3 3 7z"/>',laptop:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 00-5 2c0 3 5 1.5 5 4a3 3 0 01-5 2M12 6v2M12 16v2"/>',
+check:'<path d="M5 12l5 5 9-10"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]||''}</svg>`;
+const CAT={out:{food:['Еда','cart'],trans:['Транспорт','car'],home:['Жильё','home'],fun:['Досуг','film'],hl:['Здоровье','heart'],shop:['Покупки','bag'],oth:['Прочее','dots']},
+in:{sal:['Зарплата','brief'],side:['Подработка','trend'],gift:['Подарки','gift'],oth:['Прочее','dots']}};
+const DI=[['star','Мечта'],['home','Дом'],['car','Авто'],['plane','Поездка'],['laptop','Техника'],['gift','Подарок'],['heart','Близким'],['coin','Накопить']];
+const KEY='capital.finance.v1',uid=()=>Math.random().toString(36).slice(2,9);
+const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const mk=d=>d.slice(0,7),today=()=>ymd(new Date());
+let S={cards:[],tx:[],dreams:[],cur:'₽'};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&Array.isArray(r.tx))S=Object.assign(S,r)}catch(e){}
+S.m=mk(today());let tab='home',F={q:'',t:'all'};
+const save=()=>{try{const{m,...r}=S;localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}};
+const NF=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),NC=new Intl.NumberFormat('ru-RU',{notation:'compact',maximumFractionDigits:1});
+const fmt=n=>(n<0?'−':'')+NF.format(Math.abs(n))+' '+S.cur;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shift=(m,n)=>{const[y,o]=m.split('-');const d=new Date(y,o-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const mlab=(m,s)=>{const[y,o]=m.split('-');const t=new Date(y,o-1,1).toLocaleDateString('ru-RU',s?{month:'short'}:{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1)};
+const txm=m=>S.tx.filter(t=>mk(t.date)==m),sum=(a,t)=>a.filter(x=>x.type==t).reduce((s,x)=>s+x.amt,0);
+const net=a=>a.reduce((s,t)=>s+(t.type=='in'?t.amt:-t.amt),0);
+const cardOf=id=>S.cards.find(c=>c.id==id);
+const bal=c=>c.start+net(S.tx.filter(t=>t.card==c.id));
+const total=()=>S.cards.reduce((s,c)=>s+bal(c),0)+net(S.tx.filter(t=>!cardOf(t.card)));
+const cmp=(a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts;
+const cat=t=>CAT[t.type][t.cat]||['Прочее','dots'];
+function catTotals(a){const o={};a.filter(t=>t.type=='out').forEach(t=>o[t.cat]=(o[t.cat]||0)+t.amt);
+return Object.entries(o).map(([k,v])=>({v,l:(CAT.out[k]||CAT.out.oth)[0],i:(CAT.out[k]||CAT.out.oth)[1]})).sort((a,b)=>b.v-a.v)}
+const shade=i=>Math.max(.2,1-i*.14);
+function donut(l,tot,lab){const C=2*Math.PI*40;let c=0;
+return `<svg class="don" viewBox="0 0 120 120">`+l.map((x,i)=>{const L=x.v/tot*C,s=`<circle class="sl" cx="60" cy="60" r="40" fill="none" stroke="#fff" stroke-width="14" transform="rotate(-90 60 60)" style="stroke-dasharray:${Math.max(0,L-2)} ${C};stroke-dashoffset:${-c};opacity:${shade(i)};animation-delay:${i*90}ms"/>`;c+=L;return s}).join('')
++`<text x="60" y="56" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="8">${lab}</text><text x="60" y="71" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">${NC.format(tot)}</text></svg>`}
+const legend=(l,tot)=>l.map((x,i)=>`<div class="lg"><span class="dot" style="opacity:${shade(i)}"></span>${ic(x.i)}<span>${x.l} <span class="mut">${Math.round(x.v/tot*100)}%</span></span><b>${fmt(x.v)}</b></div>`).join('');
+const ring=(p,txt,sz=120)=>`<svg class="ring" viewBox="0 0 120 120" width="${sz}" height="${sz}"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/><circle class="arc" cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" pathLength="1" transform="rotate(-90 60 60)" style="stroke-dasharray:${p} 1;opacity:${p>0?1:0}"/><text x="60" y="67" text-anchor="middle" fill="#fff" font-size="21" font-weight="650">${txt}</text></svg>`;
+const mnav=()=>`<div class="mnav"><button class="ib" data-a="mp">${ic('l')}</button><b>${mlab(S.m)}</b><button class="ib" data-a="mn">${ic('r')}</button></div>`;
+const empty=(t,b,a)=>`<div class="empty">${t}<br>${b?`<button class="btn w" data-a="${a}">${ic('plus')}${b}</button>`:''}</div>`;
+function txRow(t){const c=cat(t),cd=cardOf(t.card);return `<div class="tx"><div class="bub">${ic(c[1])}</div><div class="nm"><b>${c[0]}</b><small>${esc(t.note||'')}${t.note?' · ':''}${cd?esc(cd.name):'Наличные'}</small></div><div class="am">${t.type=='in'?'+':'−'}${fmt(t.amt).replace('−','')}</div><button class="ib del" data-a="dtx" data-id="${t.id}">${ic('trash')}</button></div>`}
+function cardv(c,i){const t=txm(S.m).filter(x=>x.card==c.id);return `<div class="cardv glass v${i%3}"><div class="r"><b>${esc(c.name)}</b><button class="ib del" data-a="dcard" data-id="${c.id}">${ic('trash')}</button></div><div class="chipg"></div><div><div class="num">•••• ${c.l4||'••••'}</div><div class="bl" data-n="${bal(c)}">${fmt(bal(c))}</div><small>за месяц: +${NF.format(sum(t,'in'))} / −${NF.format(sum(t,'out'))}</small></div></div>`}
+function dreamHTML(d){const p=Math.min(1,d.saved/d.target),left=Math.max(0,d.target-d.saved);let n='';
+if(d.date&&left>0){const ms=new Date(d.date)-Date.now();n=ms<=0?'Срок прошёл':`Откладывать ~${fmt(left/Math.max(1,Math.ceil(ms/2629800000)))} в месяц`}
+return `<div class="glass p c6"><div class="dr"><div class="${p>=1?'done':''}">${ring(p,Math.round(p*100)+'%',96)}</div><div class="inf"><b>${esc(d.title)}</b><small>${fmt(d.saved)} из ${fmt(d.target)}</small><small>${p>=1?'Мечта достигнута':'Осталось '+fmt(left)}</small>${d.date?`<small>${n} · до ${new Date(d.date).toLocaleDateString('ru-RU')}</small>`:''}
+<div class="acts"><button class="btn" data-a="fund" data-id="${d.id}">${ic('plus')}Пополнить</button><button class="ib" data-a="ddream" data-id="${d.id}">${ic('trash')}</button></div></div></div></div>`}
+const V={};
+V.home=()=>{const t=txm(S.m),inc=sum(t,'in'),out=sum(t,'out'),tt=total(),sv=inc>0?Math.max(0,Math.min(1,(inc-out)/inc)):0,h=new Date().getHours(),g=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер',ct=catTotals(t);
+return `${mnav()}<div class="glass hero"><div class="mut">${g}. Общий баланс</div><div class="huge" data-n="${tt}">${fmt(tt)}</div><div class="chips"><span class="chip">${ic('up')}Доходы <b>${fmt(inc)}</b></span><span class="chip">${ic('down')}Расходы <b>${fmt(out)}</b></span><span class="chip">${ic('coin')}Итого <b>${fmt(inc-out)}</b></span></div></div>
+<div class="g"><div class="glass p c4"><h3>${ic('coin')}Норма сбережений</h3><div class="dn">${ring(sv,Math.round(sv*100)+'%',130)}</div><p class="mut" style="text-align:center;margin-top:10px;font-size:13px">${inc?`Вы сохранили ${Math.round(sv*100)}% доходов`:'Добавьте доход за месяц'}</p></div>
+<div class="glass p c8"><h3>${ic('chart')}Расходы по категориям</h3>${out?`<div class="dn">${donut(ct,out,'расходы')}<div class="lgs">${legend(ct.slice(0,5),out)}</div></div>`:empty('В этом месяце расходов нет','Добавить операцию','atx')}</div></div>
+<div class="st">Карты</div>${S.cards.length?`<div class="hs" style="margin-bottom:14px">${S.cards.map(cardv).join('')}</div>`:`<div class="glass p" style="margin-bottom:14px">${empty('Добавьте карту, чтобы вести баланс','Добавить карту','acard')}</div>`}
+<div class="g"><div class="glass p c6"><h3>${ic('list')}Последние операции</h3>${S.tx.length?[...S.tx].sort(cmp).slice(0,5).map(txRow).join(''):empty('Операций пока нет','Добавить операцию','atx')}</div>
+<div class="glass p c6"><h3>${ic('star')}Мечты</h3>${S.dreams.length?S.dreams.slice(0,3).map(d=>{const p=Math.min(1,d.saved/d.target);return `<div style="margin-bottom:16px"><div class="r" style="display:flex;justify-content:space-between"><b>${esc(d.title)}</b><span class="mut">${Math.round(p*100)}%</span></div><div class="bar"><i style="width:${p*100}%"></i></div></div>`}).join(''):empty('Поставьте первую цель','Добавить мечту','adream')}</div></div>`};
+const list=()=>{let a=txm(S.m).filter(t=>(F.t=='all'||t.type==F.t)&&(!F.q||((t.note||'')+cat(t)[0]).toLowerCase().includes(F.q.toLowerCase()))).sort(cmp);
+if(!a.length)return empty('Операций не найдено','Добавить операцию','atx');let d='',h='';
+a.forEach(t=>{if(t.date!=d){d=t.date;h+=`<div class="dh">${new Date(t.date).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</div>`}h+=txRow(t)});return h};
+V.ops=()=>`${mnav()}<div class="glass tool"><div class="srch">${ic('search')}<input id="q" class="in" placeholder="Поиск по заметке или категории" value="${esc(F.q)}"></div><div class="seg">${[['all','Все'],['in','Доходы'],['out','Расходы']].map(([k,l])=>`<button data-a="ft" data-v="${k}" class="${F.t==k?'on':''}">${l}</button>`).join('')}</div></div><div class="glass p" id="lst">${list()}</div>`;
+V.cards=()=>`<div class="st">Мои карты</div><div class="cgrid">${S.cards.map(cardv).join('')}<div class="glass add" data-a="acard">${ic('plus')}Добавить карту</div></div>
+<div class="glass p"><h3>${ic('coin')}Всего на картах и наличными</h3><div class="huge" style="margin:0" data-n="${total()}">${fmt(total())}</div></div>`;
+V.dreams=()=>`<div class="st">Мечты и цели</div><div class="g">${S.dreams.map(dreamHTML).join('')}<div class="glass add c6" data-a="adream">${ic('plus')}Добавить мечту</div></div>`;
+V.stats=()=>{const t=txm(S.m),inc=sum(t,'in'),o=sum(t,'out'),[y,mo]=S.m.split('-'),dim=new Date(y,mo,0).getDate(),cur=S.m==mk(today()),days=cur?new Date().getDate():dim,ct=catTotals(t);
+const ms=[-5,-4,-3,-2,-1,0].map(n=>shift(S.m,n)),dt=ms.map(m=>{const a=txm(m);return{m,i:sum(a,'in'),o:sum(a,'out')}}),mx=Math.max(1,...dt.flatMap(x=>[x.i,x.o]));
+const bars=`<svg class="bars" viewBox="0 0 320 150">`+dt.map((x,i)=>{const X=i*53+8,hi=x.i/mx*100,ho=x.o/mx*100;return `<rect class="b" x="${X}" y="${118-hi}" width="17" height="${hi}" rx="5" fill="#fff" style="animation-delay:${i*80}ms"/><rect class="b" x="${X+20}" y="${118-ho}" width="17" height="${ho}" rx="5" fill="rgba(255,255,255,.3)" style="animation-delay:${i*80+40}ms"/><text x="${X+18}" y="140" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="10">${mlab(x.m,1).replace('.','')}</text>`}).join('')+`</svg>`;
+const tt=total(),pts=[];for(let i=29;i>=0;i--){const d=ymd(new Date(Date.now()-i*864e5));pts.push(tt-net(S.tx.filter(x=>x.date>d)))}
+const mn=Math.min(...pts),mxp=Math.max(...pts),rg=mxp-mn||1,xy=pts.map((v,i)=>[i*(300/29)+10,100-(v-mn)/rg*80+10]),pa='M'+xy.map(p=>p.join(',')).join(' L');
+const line=`<svg class="bars" viewBox="0 0 320 130"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path class="ar" d="${pa} L310,120 L10,120Z" fill="url(#lg)"/><path class="ln" pathLength="1" d="${pa}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${xy[29][0]}" cy="${xy[29][1]}" r="4.5" fill="#fff"/></svg>`;
+const dsp={};t.filter(x=>x.type=='out').forEach(x=>dsp[+x.date.slice(8)]=(dsp[+x.date.slice(8)]||0)+x.amt);const dm=Math.max(1,...Object.values(dsp),1),off=(new Date(y,mo-1,1).getDay()+6)%7;
+const heat=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<i class="wd">${d}</i>`).join('')+'<i class="wd"></i>'.repeat(off)+Array.from({length:dim},(_,i)=>{const v=dsp[i+1]||0,k=v/dm;return `<i title="${i+1}: ${fmt(v)}" style="background:rgba(255,255,255,${.05+k*.75});color:${k>.5?'#000':'#fff'};animation-delay:${i*15}ms">${i+1}</i>`}).join('');
+const top=t.filter(x=>x.type=='out').sort((a,b)=>b.amt-a.amt).slice(0,3);
+return `${mnav()}<div class="g"><div class="glass p c6"><h3>${ic('chart')}Доходы и расходы за 6 месяцев</h3>${bars}<div class="chips" style="margin-top:6px"><span class="chip"><span class="dot"></span>Доходы</span><span class="chip"><span class="dot" style="opacity:.3"></span>Расходы</span></div></div>
+<div class="glass p c6"><h3>${ic('trend')}Баланс за 30 дней</h3>${line}</div></div>
+<div class="g"><div class="glass p c6"><h3>${ic('coin')}Показатели месяца</h3><div class="kp"><div><small>В день тратите</small><b>${fmt(o/days)}</b></div><div><small>Прогноз расходов</small><b>${fmt(o/days*dim)}</b></div><div><small>Сбережения</small><b>${inc?Math.round(Math.max(0,(inc-o)/inc)*100):0}%</b></div><div><small>Операций</small><b>${t.length}</b></div></div>
+${top.length?`<h3 style="margin:18px 0 4px">${ic('down')}Самые крупные траты</h3>${top.map(txRow).join('')}`:''}</div>
+<div class="glass p c6"><h3>${ic('list')}Куда уходят деньги</h3>${o?`<div class="dn">${donut(ct,o,'расходы')}<div class="lgs">${legend(ct,o)}</div></div>`:empty('Нет расходов за этот месяц')}</div></div>
+<div class="glass p"><h3>${ic('film')}Календарь трат — чем ярче, тем больше</h3><div class="heat">${heat}</div></div>`};
+V.set=()=>`<div class="st">Настройки</div><div class="glass p"><div class="set"><div><b>Валюта</b><br><small class="mut">Символ в суммах</small></div><select id="cur" class="in">${['₽','$','€','£','₸','₴','Br','¥'].map(c=>`<option ${c==S.cur?'selected':''}>${c}</option>`).join('')}</select></div>
+<div class="set"><div><b>Резервная копия</b><br><small class="mut">Данные хранятся в этом браузере</small></div><div style="display:flex;gap:8px"><button class="btn" data-a="exp">${ic('dl')}Экспорт</button><label class="btn" style="cursor:pointer">${ic('ul')}Импорт<input id="imp" type="file" accept=".json" hidden></label></div></div>
+<div class="set"><div><b>Очистить всё</b><br><small class="mut">Карты, операции и мечты будут удалены</small></div><button class="btn" data-a="reset">${ic('trash')}Очистить</button></div></div>`;
+function render(an=true){const a=$('#app');a.className=an?'':'still';a.innerHTML=V[tab]();a.style.animation='none';a.offsetHeight;a.style.animation='';
+$$('#app .glass,#app .mnav,#app .st').forEach((e,i)=>e.style.setProperty('--i',i));
+$$('#isl button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));
+$$('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=fmt(n*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+const nav=[['home','home','Обзор'],['ops','list','Операции'],0,['cards','card','Карты'],['dreams','star','Мечты'],['stats','chart','Анализ']];
+$('#isl').innerHTML=nav.map(n=>n?`<button data-a="tab" data-v="${n[0]}" aria-label="${n[2]}">${ic(n[1])}<span>${n[2]}</span></button>`:`<button class="plus" data-a="atx" aria-label="Добавить операцию">${ic('plus')}</button>`).join('');
+$('#logo').innerHTML=ic('coin')+'Капитал';$('#gear').innerHTML=ic('gear');
+function modal(title,body,ok,fn){const m=document.createElement('div');m.className='mo';
+m.innerHTML=`<div class="glass md"><div class="mh"><b>${title}</b><button type="button" class="ib" data-x>${ic('x')}</button></div><form>${body}<button class="btn w big">${ok}</button></form></div>`;
+document.body.append(m);requestAnimationFrame(()=>m.classList.add('on'));const close=()=>{m.classList.remove('on');setTimeout(()=>m.remove(),350)};
+m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))close()};
+m.querySelector('form').onsubmit=e=>{e.preventDefault();if(fn(Object.fromEntries(new FormData(e.target)))!==false)close()};
+setTimeout(()=>m.querySelector('input:not([type=radio]),select')?.focus(),80);return m}
+const catHTML=ty=>Object.entries(CAT[ty]).map(([k,[l,i]],n)=>`<label class="cc"><input type="radio" name="cat" value="${k}" ${n?'':'checked'}><span>${ic(i)}<small>${l}</small></span></label>`).join('');
+const num=v=>parseFloat(String(v).replace(',','.'));
+const A={
+tab(d){tab=d.v;window.scrollTo({top:0,behavior:'smooth'});render()},
+mp(){S.m=shift(S.m,-1);render(false)},mn(){S.m=shift(S.m,1);render(false)},
+ft(d){F.t=d.v;render(false)},
+atx(){const m=modal('Новая операция',`<div class="sg"><label><input type="radio" name="type" value="out" checked><span>Расход</span></label><label><input type="radio" name="type" value="in"><span>Доход</span></label></div>
+<div class="fl"><input class="in amt" name="amt" type="number" step="0.01" min="0.01" placeholder="0" required inputmode="decimal"></div>
+<div class="fl"><small>Категория</small><div class="cg">${catHTML('out')}</div></div>
+<div class="fl"><small>Карта</small><select class="in" name="card">${S.cards.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}<option value="">Наличные</option></select></div>
+<div class="fl"><small>Дата</small><input class="in" type="date" name="date" value="${today()}" required></div>
+<div class="fl"><small>Заметка</small><input class="in" name="note" maxlength="60" placeholder="Необязательно"></div>`,'Сохранить',f=>{const a=num(f.amt);if(!(a>0))return false;
+S.tx.push({id:uid(),ts:Date.now(),type:f.type,amt:a,cat:f.cat,card:f.card,date:f.date,note:(f.note||'').trim()});S.m=mk(f.date);save();render(false)});
+$$('[name=type]',m).forEach(r=>r.onchange=()=>$('.cg',m).innerHTML=catHTML(r.value))},
+acard(){modal('Новая карта',`<div class="fl"><small>Название</small><input class="in" name="name" maxlength="24" placeholder="Например, Основная" required></div>
+<div class="fl"><small>Последние 4 цифры (необязательно)</small><input class="in" name="l4" pattern="\\d{4}" maxlength="4" inputmode="numeric"></div>
+<div class="fl"><small>Текущий баланс</small><input class="in" name="start" type="number" step="0.01" value="0" required></div>`,'Добавить карту',f=>{
+S.cards.push({id:uid(),name:f.name.trim(),l4:f.l4||'',start:num(f.start)||0});save();render(false)})},
+adream(){modal('Новая мечта',`<div class="fl"><small>Что хотите?</small><input class="in" name="title" maxlength="40" placeholder="Например, Поездка в Японию" required></div>
+<div class="fl"><small>Сколько нужно</small><input class="in" name="target" type="number" step="0.01" min="1" required></div>
+<div class="fl"><small>Уже накоплено</small><input class="in" name="saved" type="number" step="0.01" min="0" value="0"></div>
+<div class="fl"><small>К какой дате (необязательно)</small><input class="in" type="date" name="date"></div>`,'Добавить мечту',f=>{
+const t=num(f.target);if(!(t>0))return false;S.dreams.push({id:uid(),title:f.title.trim(),target:t,saved:Math.max(0,num(f.saved)||0),date:f.date||''});save();render(false)})},
+fund(d){const x=S.dreams.find(q=>q.id==d.id);modal('Пополнить: '+esc(x.title),`<div class="fl"><input class="in amt" name="a" type="number" step="0.01" min="0.01" placeholder="0" required></div>`,'Пополнить',f=>{
+const a=num(f.a);if(!(a>0))return false;x.saved+=a;save();render(false)})},
+dtx(d){S.tx=S.tx.filter(t=>t.id!=d.id);save();render(false)},
+dcard(d){if(confirm('Удалить карту вместе с её операциями?')){S.tx=S.tx.filter(t=>t.card!=d.id);S.cards=S.cards.filter(c=>c.id!=d.id);save();render(false)}},
+ddream(d){if(confirm('Удалить мечту?')){S.dreams=S.dreams.filter(x=>x.id!=d.id);save();render(false)}},
+exp(){const{m,...r}=S,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,1)],{type:'application/json'}));a.download='capital-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},
+reset(){if(confirm('Удалить все данные безвозвратно?')){S={cards:[],tx:[],dreams:[],cur:S.cur,m:S.m};save();render(false)}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset)});
+document.addEventListener('input',e=>{if(e.target.id=='q'){F.q=e.target.value;$('#lst').innerHTML=list()}});
+document.addEventListener('change',e=>{
+if(e.target.id=='cur'){S.cur=e.target.value;save();render(false)}
+if(e.target.id=='imp'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.tx)||!Array.isArray(j.cards))throw 0;S=Object.assign({cards:[],tx:[],dreams:[],cur:'₽'},j,{m:mk(today())});save();render(false);alert('Данные загружены')}catch(x){alert('Не удалось прочитать файл')}};r.readAsText(f)}});
+document.addEventListener('pointermove',e=>{const g=e.target.closest?.('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}});
+render();
+</script>
+</body>
+</html>
